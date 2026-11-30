@@ -40,6 +40,13 @@ table _Medidas
 		displayFolder: Vista general
 		lineageTag: 2b6d8e4a-1f3c-4d9e-a5b7-8c1d3e6f2a94
 
+	measure 'Presupuesto mensual' = SUM ( Fact_presupuesto_final[COP] )
+		formatString: \$\ #,0.###############;-\$\ #,0.###############;\$\ #,0.###############
+		displayFolder: Vista general
+		lineageTag: 020e385e-2748-4f3a-981e-39905f3201cc
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-CO"}
+
 	measure 'Presupuesto YTD' =
 			SUMX(
 			    VALUES(Dim_proyecto[Id proyecto]),
@@ -85,10 +92,15 @@ table _Medidas
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Presupuesto vista' = [Presupuesto Contrato]
-		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
+	measure 'Presupuesto Anual' =
+			
+			SUMX (
+			    VALUES ( Dim_proyecto[Id proyecto] ),
+			    CALCULATE ( SUM ( Fact_presupuesto_final[COP] ) ) * 12
+			)
+		formatString: \$\ #,0.###############;-\$\ #,0.###############;\$\ #,0.###############
 		displayFolder: Vista general
-		lineageTag: 8c198d23-94a6-4059-8cd7-69a30ee28493
+		lineageTag: b9ea4c4f-117d-41f8-9bda-bed4305413fe
 
 		annotation PBI_FormatHint = {"currencyCulture":"es-CO"}
 
@@ -98,6 +110,13 @@ table _Medidas
 		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
 		displayFolder: Vista general
 		lineageTag: 3f6e0ef4-cb6e-4941-bb12-f3e69c945a5f
+
+	measure 'Presupuesto vista' = [Presupuesto Contrato]
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
+		displayFolder: Vista general
+		lineageTag: 8c198d23-94a6-4059-8cd7-69a30ee28493
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-CO"}
 
 	measure 'SOLPED pendiente por ordenar' =
 			
@@ -793,18 +812,6 @@ table _Medidas
 
 		annotation PBI_FormatHint = {"currencyCulture":"es-CO"}
 
-	measure 'Presupuesto Anual' =
-			
-			SUMX (
-			    VALUES ( Dim_proyecto[Id proyecto] ),
-			    CALCULATE ( SUM ( Fact_presupuesto_final[COP] ) ) * 12
-			)
-		formatString: \$\ #,0.###############;-\$\ #,0.###############;\$\ #,0.###############
-		displayFolder: Vista general
-		lineageTag: b9ea4c4f-117d-41f8-9bda-bed4305413fe
-
-		annotation PBI_FormatHint = {"currencyCulture":"es-CO"}
-
 	measure 'Texto horizonte' =
 			
 			VAR _proy  = SELECTEDVALUE ( Dim_proyecto[Nombre de proyecto], "Varios proyectos" )
@@ -839,13 +846,6 @@ table _Medidas
 
 	measure 'Alertas texto' = VAR _n = COUNTROWS ( FILTER ( ALL ( Dim_categoria ), UPPER ( Dim_categoria[TieneHijos] & "" ) = "FALSE" && NOT ISBLANK ( [Estado alerta] ) ) ) RETURN FORMAT ( _n + 0, "0" )
 		lineageTag: 3ac0bb75-a183-467b-9398-84cdb996796d
-
-	measure 'Presupuesto mensual' = SUM ( Fact_presupuesto_final[COP] )
-		formatString: \$\ #,0.###############;-\$\ #,0.###############;\$\ #,0.###############
-		displayFolder: Vista general
-		lineageTag: 020e385e-2748-4f3a-981e-39905f3201cc
-
-		annotation PBI_FormatHint = {"currencyCulture":"es-CO"}
 
 	measure 'Mes contrato' =
 			
