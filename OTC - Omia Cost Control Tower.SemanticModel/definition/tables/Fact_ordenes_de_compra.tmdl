@@ -518,19 +518,19 @@ table Fact_ordenes_de_compra
 
 		annotation SummarizationSetBy = Automatic
 
-	column Comentarios
-		dataType: string
-		lineageTag: ef6f0e3f-f388-4336-8b98-8ebefc55f5c2
-		summarizeBy: none
-		sourceColumn: Comentarios
-
-		annotation SummarizationSetBy = Automatic
-
 	column 'Código de condiciones de pago_1'
 		dataType: string
 		lineageTag: 0bf1fcad-521c-49b6-a5ba-1f7d2df701ab
 		summarizeBy: none
 		sourceColumn: Código de condiciones de pago_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comentarios
+		dataType: string
+		lineageTag: ef6f0e3f-f388-4336-8b98-8ebefc55f5c2
+		summarizeBy: none
+		sourceColumn: Comentarios
 
 		annotation SummarizationSetBy = Automatic
 
