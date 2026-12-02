@@ -192,6 +192,17 @@ table _Medidas
 		displayFolder: Detalle documental
 		lineageTag: efafff4c-4f8d-441d-8e41-c2f89547bcdf
 
+	measure '% pendiente' =
+			
+			VAR _p = SELECTEDVALUE ( Fact_bitacora_documental[% entrega] )
+			VAR _n = IF ( _p > 1, _p / 100, _p )
+			VAR _v = MIN ( MAX ( _n, 0 ), 1 )
+			RETURN
+			    IF ( ISBLANK ( _p ), BLANK (), 1 - _v )
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		displayFolder: Detalle documental
+		lineageTag: fffea6c4-bae1-4268-8a52-d88af3a1c860
+
 	measure 'Pie etapa detalle' = IF ( ISBLANK ( [Consumo detalle] ), "Sin documentos", FORMAT ( [% etapa detalle], "0.0%" ) & " del total" )
 		displayFolder: Detalle documental
 		lineageTag: 878f8098-e12d-4263-91ee-b64f7e3c902c
