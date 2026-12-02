@@ -118,20 +118,6 @@
             },
             {
               "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "% pendiente"
-                }
-              },
-              "queryRef": "_Medidas.% pendiente",
-              "nativeQueryRef": "% pendiente"
-            },
-            {
-              "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
@@ -143,6 +129,20 @@
               },
               "queryRef": "Fact_bitacora_documental.Unidad",
               "nativeQueryRef": "Unidad"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% pendiente"
+                }
+              },
+              "queryRef": "_Medidas.% pendiente",
+              "nativeQueryRef": "% pendiente"
             },
             {
               "field": {
