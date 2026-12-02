@@ -137,15 +137,41 @@ expression stg_orden_de_compra =
 		    ConOC      = Table.AddColumn(ConOrden, "OC asociada", each [#"Número de documento"]),
 		    ConFactura = Table.AddColumn(ConOC, "Factura asociada", each null, Int64.Type),
 		
-		    // Días desde que se creó la OC hasta hoy (se recalcula en cada actualización)
-		    ConDias = Table.AddColumn(ConFactura, "Días en la etapa",
-		        each Duration.Days(Date.From(DateTime.LocalNow()) - Date.From([#"Fecha de creación"])), Int64.Type),
+		    // ---- Última nota de entrada por línea de OC (issue 3.1) ----
+		    // La N.4.1 y la N.10.1 no traen número de línea: la línea se identifica por OC + artículo + precio.
+		    // El precio se redondea en ambos lados para que la clave coincida.
+		    EM = Table.SelectRows(
+		        Table.SelectColumns(Fact_entrada_de_mercancia_factura_conformada,
+		            {"Orden de Compra", "Número de artículo", "Precio", "Fecha de contabilización"}),
+		        each [#"Orden de Compra"] <> null and Text.Trim([#"Orden de Compra"]) <> ""),
+		    EMClave = Table.AddColumn(EM, "Clave", each
+		        Text.Trim([#"Orden de Compra"]) & "|" & Text.Trim([#"Número de artículo"]) & "|"
+		        & Text.From(Number.Round([Precio], 0)), type text),
+		    UltimaEM = Table.Group(EMClave, {"Clave"},
+		        {{"UltimaEM", each List.Max([#"Fecha de contabilización"]), type nullable date}}),
+		
+		    OCClave = Table.AddColumn(ConFactura, "Clave", each
+		        Text.From([#"Número de documento"]) & "|" & Text.Trim([#"Número de artículo"]) & "|"
+		        & Text.From(Number.Round([Precio], 0)), type text),
+		    Cruce  = Table.NestedJoin(OCClave, {"Clave"}, UltimaEM, {"Clave"}, "UEM", JoinKind.LeftOuter),
+		    ConUEM = Table.ExpandTableColumn(Cruce, "UEM", {"UltimaEM"}),
+		
+		    // Solo se toma la fecha si la línea ya recibió algo (% entrega > 0)
+		    ConFechaEM = Table.AddColumn(ConUEM, "Fecha última EM", each
+		        if [UltimaEM] <> null and [#"Indic.:% Entrega"] <> null and [#"Indic.:% Entrega"] > 0
+		        then [UltimaEM] else null, type nullable date),
+		
+		    // Días sin nota de entrada: desde la última EM de la línea; si no tiene, desde la creación de la OC
+		    ConDias = Table.AddColumn(ConFechaEM, "Días en la etapa", each
+		        Duration.Days(Date.From(DateTime.LocalNow())
+		            - (if [Fecha última EM] <> null then [Fecha última EM] else Date.From([#"Fecha de creación"]))),
+		        Int64.Type),
 		
 		    // Columnas comunes + columnas propias para el tooltip
 		    Seleccion = Table.SelectColumns(ConDias, {
 		        "Tipo de documento", "Estado", "Orden etapa",
 		        "Número de documento", "No. Solped", "OC asociada", "Factura asociada",
-		        "Fecha de creación", "Días en la etapa",
+		        "Fecha de creación", "Días en la etapa", "Fecha última EM",
 		        "Nombre de cliente/proveedor", "Número de artículo", "Descripción artículo/serv.",
 		        "Cantidad abierta restante", "Unidad", "Valor",
 		        "Nombre de empleado del departamento de ventas",
@@ -176,7 +202,7 @@ expression stg_orden_de_compra =
 		
 		    Tipos = Table.TransformColumnTypes(Renombradas, {
 		        {"N° documento", Int64.Type}, {"SOLPED origen", Int64.Type}, {"OC asociada", Int64.Type},
-		        {"Fecha documento", type date}, {"Fecha entrega OC", type date},
+		        {"Fecha documento", type date}, {"Fecha entrega OC", type date}, {"Fecha última EM", type date},
 		        {"Artículo", type text}, {"Cantidad pendiente", type number},
 		        {"Subseco", Int64.Type}, {"Proyecto", type text}, {"Responsable", type text},
 		        {"Proveedor", type text}, {"Descripción", type text}, {"Unidad", type text}
@@ -187,7 +213,7 @@ expression stg_orden_de_compra =
 
 	annotation PBI_NavigationStepName = Navegación
 
-	annotation PBI_ResultType = Exception
+	annotation PBI_ResultType = Table
 
 expression 'Dim_categoria (1)' =
 		let
