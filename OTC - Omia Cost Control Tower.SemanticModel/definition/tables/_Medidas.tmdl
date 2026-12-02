@@ -40,13 +40,6 @@ table _Medidas
 		displayFolder: Vista general
 		lineageTag: 2b6d8e4a-1f3c-4d9e-a5b7-8c1d3e6f2a94
 
-	measure 'Presupuesto mensual' = SUM ( Fact_presupuesto_final[COP] )
-		formatString: \$\ #,0.###############;-\$\ #,0.###############;\$\ #,0.###############
-		displayFolder: Vista general
-		lineageTag: 020e385e-2748-4f3a-981e-39905f3201cc
-
-		annotation PBI_FormatHint = {"currencyCulture":"es-CO"}
-
 	measure 'Presupuesto YTD' =
 			SUMX(
 			    VALUES(Dim_proyecto[Id proyecto]),
@@ -92,15 +85,10 @@ table _Medidas
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Presupuesto Anual' =
-			
-			SUMX (
-			    VALUES ( Dim_proyecto[Id proyecto] ),
-			    CALCULATE ( SUM ( Fact_presupuesto_final[COP] ) ) * 12
-			)
-		formatString: \$\ #,0.###############;-\$\ #,0.###############;\$\ #,0.###############
+	measure 'Presupuesto vista' = [Presupuesto Contrato]
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		displayFolder: Vista general
-		lineageTag: b9ea4c4f-117d-41f8-9bda-bed4305413fe
+		lineageTag: 8c198d23-94a6-4059-8cd7-69a30ee28493
 
 		annotation PBI_FormatHint = {"currencyCulture":"es-CO"}
 
@@ -110,13 +98,6 @@ table _Medidas
 		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
 		displayFolder: Vista general
 		lineageTag: 3f6e0ef4-cb6e-4941-bb12-f3e69c945a5f
-
-	measure 'Presupuesto vista' = [Presupuesto Contrato]
-		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
-		displayFolder: Vista general
-		lineageTag: 8c198d23-94a6-4059-8cd7-69a30ee28493
-
-		annotation PBI_FormatHint = {"currencyCulture":"es-CO"}
 
 	measure 'SOLPED pendiente por ordenar' =
 			
@@ -258,6 +239,8 @@ table _Medidas
 			VAR _toc  =
 			    SWITCH ( SELECTEDVALUE ( Fact_bitacora_documental[Tipo de OC] ),
 			        1, "Normal", 2, "Cto. marco / Ac. global", 3, "Larga vigencia", "" )
+			VAR _fUEM = SELECTEDVALUE ( Fact_bitacora_documental[Fecha última EM] )   // 3.1: última nota de entrada de la línea
+			VAR _fDoc = SELECTEDVALUE ( Fact_bitacora_documental[Fecha documento] )   // 3.1: creación de la OC
 			
 			// Campos de EM / facturas
 			VAR _sinFac = ISBLANK ( _fac ) || _fac = 0
@@ -265,7 +248,7 @@ table _Medidas
 			VAR _est =
 			    SWITCH ( _tipo,
 			        "SOLPED", "Solicitud aprobada, pendiente de convertir en OC",
-			        "Orden de compra", IF ( _pend, "Costo comprometido pendiente de convertir en EM", _estAct ),
+			        "Orden de compra", IF ( _pend, "OC abierta, pendiente de recepción", _estAct ),
 			        "Entrada de mercancía", IF ( _sinFac, "Costo recibido pendiente de facturar", _estAct ),
 			        _estAct
 			    )
@@ -285,9 +268,19 @@ table _Medidas
 			    & IF ( NOT ISBLANK ( _comp ), _a & "Comprador" & _b & _comp & _c, "" )
 			    & IF ( NOT ISBLANK ( _adj ),  _a & "A. directa" & _b & _adj & _c, "" )
 			
+			// 3.1 / 3.2: tooltip de OC con recepción, días desde la última nota de entrada y fechas de referencia
 			VAR _filasOC =
-			    IF ( NOT ISBLANK ( _dias ), _a & "Días sin recibir" & _b & _dias & " días" & _c, "" )
+			    _a & "Recepción" & _b
+			        & IF ( _pct > 0,
+			            "<span style='color:#F8AA00'>Recepción parcial</span>",
+			            "<span style='color:#1B4379'>Sin recepción</span>" ) & _c
+			    & IF ( NOT ISBLANK ( _dias ), _a & "Días sin nota de entrada" & _b & _dias & " días" & _c, "" )
+			    & _a & "Fecha última nota de entrada" & _b
+			        & IF ( NOT ISBLANK ( _fUEM ),
+			            FORMAT ( _fUEM, "dd/MM/yyyy" ),
+			            "<span style='color:#9E9E9E;font-weight:400'>Sin entradas</span>" ) & _c
 			    & IF ( NOT ISBLANK ( _pct ), _a & "% entrega" & _b & FORMAT ( _pct, "0%" ) & _c, "" )
+			    & IF ( NOT ISBLANK ( _fDoc ), _a & "Creación OC" & _b & FORMAT ( _fDoc, "dd/MM/yyyy" ) & _c, "" )
 			    & IF ( _toc <> "", _a & "Tipo de OC" & _b & _toc & _c, "" )
 			    & IF ( NOT ISBLANK ( _comp ), _a & "Comprador" & _b & _comp & _c, "" )
 			    & IF ( NOT ISBLANK ( _sol ), _a & "SOLPED origen" & _b & _sol & _c, "" )
@@ -812,6 +805,18 @@ table _Medidas
 
 		annotation PBI_FormatHint = {"currencyCulture":"es-CO"}
 
+	measure 'Presupuesto Anual' =
+			
+			SUMX (
+			    VALUES ( Dim_proyecto[Id proyecto] ),
+			    CALCULATE ( SUM ( Fact_presupuesto_final[COP] ) ) * 12
+			)
+		formatString: \$\ #,0.###############;-\$\ #,0.###############;\$\ #,0.###############
+		displayFolder: Vista general
+		lineageTag: b9ea4c4f-117d-41f8-9bda-bed4305413fe
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-CO"}
+
 	measure 'Texto horizonte' =
 			
 			VAR _proy  = SELECTEDVALUE ( Dim_proyecto[Nombre de proyecto], "Varios proyectos" )
@@ -846,6 +851,13 @@ table _Medidas
 
 	measure 'Alertas texto' = VAR _n = COUNTROWS ( FILTER ( ALL ( Dim_categoria ), UPPER ( Dim_categoria[TieneHijos] & "" ) = "FALSE" && NOT ISBLANK ( [Estado alerta] ) ) ) RETURN FORMAT ( _n + 0, "0" )
 		lineageTag: 3ac0bb75-a183-467b-9398-84cdb996796d
+
+	measure 'Presupuesto mensual' = SUM ( Fact_presupuesto_final[COP] )
+		formatString: \$\ #,0.###############;-\$\ #,0.###############;\$\ #,0.###############
+		displayFolder: Vista general
+		lineageTag: 020e385e-2748-4f3a-981e-39905f3201cc
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-CO"}
 
 	measure 'Mes contrato' =
 			
