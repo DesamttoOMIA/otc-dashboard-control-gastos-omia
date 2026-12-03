@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "463b88c05067a3d1c15c",
   "position": {
-    "x": 80,
-    "y": 120,
+    "x": 79.451371571072315,
+    "y": 111.77057356608479,
     "z": 3000,
-    "height": 182,
-    "width": 460,
+    "height": 189.87531172069825,
+    "width": 447.08229426433917,
     "tabOrder": 2000
   },
   "visual": {
@@ -149,6 +149,27 @@
           },
           "selector": {
             "id": "default"
+          }
+        },
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Consumo detalle"
           }
         }
       ],

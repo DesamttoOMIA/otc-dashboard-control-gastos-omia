@@ -53,7 +53,7 @@ table 'Notificaciones gestion'
 		annotation SummarizationSetBy = Automatic
 
 	column Valor
-		formatString: \$#,0;(\$#,0);\$#,0
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		lineageTag: a6d0771a-c167-468f-804d-2395b97c21c7
 		summarizeBy: none
 		isNameInferred
@@ -209,7 +209,7 @@ table 'Notificaciones gestion'
 				        "Detalle",
 				            VAR _d = [@oc] - [@sc]
 				            RETURN
-				                "+$ " & IF ( _d >= 1E6, FORMAT ( _d / 1E6, "#,##0.0" ) & " M", FORMAT ( _d, "#,##0" ) )
+				                "+$ " & IF ( _d >= 1E6, FORMAT ( _d / 1E6, "#,##0.0" ) & " mill.", FORMAT ( _d, "#,##0" ) )
 				                    & " (+" & FORMAT ( DIVIDE ( _d, [@sc] ), "0.0%" ) & ") vs. "
 				                    & IF ( [@nsol] > 1, "sus SOLPED", "SOLPED " & FORMAT ( [@sol], "0" ) )
 				    )
