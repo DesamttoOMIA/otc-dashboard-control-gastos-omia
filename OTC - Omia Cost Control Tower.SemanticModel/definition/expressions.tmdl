@@ -74,7 +74,17 @@ expression stg_entrada_de_mercancia_factura_conformada =
 		        each if [EsConformada] then null else [#"Orden de Compra"]),
 		    ConFactura = Table.AddColumn(ConOC, "Factura asociada", each null, Int64.Type),
 		
-		    ConDias = Table.AddColumn(ConFactura, "Días en la etapa",
+		    // ---- Condiciones de pago de la OC asociada (issues 3.6 / 3.7) ----
+		    // La N.10.1 no trae condiciones de pago; se toman de la OC (son de toda la OC).
+		    CondOC = Table.Group(Fact_ordenes_de_compra, {"Número de documento"},
+		        {{"CondOC", each List.First(List.RemoveNulls([#"Código de condiciones de pago_1"])), type nullable text}}),
+		    CondOCTxt = Table.TransformColumns(CondOC, {{"Número de documento", each Text.From(_), type text}}),
+		    ConClaveOC = Table.AddColumn(ConFactura, "ClaveOC",
+		        each if [#"OC asociada"] = null then null else Text.Trim(Text.From([#"OC asociada"])), type text),
+		    CruceCond = Table.NestedJoin(ConClaveOC, {"ClaveOC"}, CondOCTxt, {"Número de documento"}, "CO", JoinKind.LeftOuter),
+		    ConCond = Table.ExpandTableColumn(CruceCond, "CO", {"CondOC"}, {"Condiciones de pago"}),
+		
+		    ConDias = Table.AddColumn(ConCond, "Días en la etapa",
 		        each Duration.Days(Date.From(DateTime.LocalNow()) - Date.From([#"Fecha de contabilización"])), Int64.Type),
 		
 		    Seleccion = Table.SelectColumns(ConDias, {
@@ -85,7 +95,8 @@ expression stg_entrada_de_mercancia_factura_conformada =
 		        "Cantidad", "Unidad", "Total líneas",
 		        "Creador EM",
 		        "Código del cálculo del costo 3", "Proyecto",
-		        "Código de cuenta", "Comentarios"
+		        "Código de cuenta", "Comentarios",
+		        "Condiciones de pago"
 		    }),
 		
 		    Renombradas = Table.RenameColumns(Seleccion, {
@@ -107,7 +118,7 @@ expression stg_entrada_de_mercancia_factura_conformada =
 		        {"Proveedor", type text}, {"Artículo", type text}, {"Descripción", type text}, {"Unidad", type text},
 		        {"Cantidad pendiente", type number}, {"Valor", type number},
 		        {"Responsable", type text}, {"Subseco", Int64.Type}, {"Proyecto", type text},
-		        {"Código de cuenta", type text}
+		        {"Código de cuenta", type text}, {"Condiciones de pago", type text}
 		    }),
 		    #"Filas filtradas" = Table.SelectRows(Tipos, each true)
 		in
@@ -420,7 +431,10 @@ expression stg_solped_oc_fc_em_fp_pe =
 		        each Duration.Days(Date.From(DateTime.LocalNow()) - Date.From([Fecha documento])), Int64.Type),
 		    ConResp = Table.AddColumn(ConDias, "Responsable", each null, type text),
 		
-		    Seleccion = Table.SelectColumns(ConResp, {
+		    // Issues 3.6 / 3.7: nota de entrada y fecha de la factura (también para las filas de pago)
+		    ConFechaFac = Table.AddColumn(ConResp, "Fecha factura", each [#"Fecha de creación_20"]),
+		
+		    Seleccion = Table.SelectColumns(ConFechaFac, {
 		        "Tipo de documento", "Estado", "Orden etapa",
 		        "N° documento", "No. Solped", "No. Orden de Compra", "No.Factura SAP",
 		        "Fecha documento", "Días en la etapa",
@@ -428,7 +442,8 @@ expression stg_solped_oc_fc_em_fp_pe =
 		        "Cantidad_16", "Unidad_17", "Total líneas_19",
 		        "Responsable",
 		        "Subceco SC", "Código Proyecto SC",
-		        "Código de condiciones de pago"
+		        "Código de condiciones de pago",
+		        "No. Entrada de Mercancía", "Fecha factura"
 		    }),
 		
 		    Renombradas = Table.RenameColumns(Seleccion, {
@@ -443,7 +458,8 @@ expression stg_solped_oc_fc_em_fp_pe =
 		        {"Total líneas_19", "Valor"},
 		        {"Subceco SC", "Subseco"},
 		        {"Código Proyecto SC", "Proyecto"},
-		        {"Código de condiciones de pago", "Condiciones de pago"}
+		        {"Código de condiciones de pago", "Condiciones de pago"},
+		        {"No. Entrada de Mercancía", "Nota de entrada"}
 		    }),
 		
 		    Tipos = Table.TransformColumnTypes(Renombradas, {
@@ -453,7 +469,8 @@ expression stg_solped_oc_fc_em_fp_pe =
 		        {"Proveedor", type text}, {"Artículo", type text}, {"Descripción", type text}, {"Unidad", type text},
 		        {"Cantidad pendiente", type number}, {"Valor", type number},
 		        {"Subseco", Int64.Type}, {"Proyecto", type text},
-		        {"Condiciones de pago", type text}
+		        {"Condiciones de pago", type text},
+		        {"Nota de entrada", Int64.Type}, {"Fecha factura", type date}
 		    })
 		in
 		    Tipos

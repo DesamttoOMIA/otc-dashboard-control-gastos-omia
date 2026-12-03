@@ -303,6 +303,26 @@ table Fact_bitacora_documental
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	column 'Nota de entrada'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b8639f5-595b-480f-9c17-90b5b56e852b
+		summarizeBy: sum
+		sourceColumn: Nota de entrada
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fecha factura'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: ace90127-c0b4-47d8-8c28-6e6926c93168
+		summarizeBy: none
+		sourceColumn: Fecha factura
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
 	partition Fact_bitacora_documental = m
 		mode: import
 		source =
