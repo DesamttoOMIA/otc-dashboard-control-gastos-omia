@@ -2,7 +2,7 @@ table _Medidas
 	lineageTag: 4083414b-79ed-4e5c-8305-daebc257801b
 
 	measure 'Consumo Total' = [SOLPED pendiente por ordenar] + [OC pendiente por recibir] + [FC pendiente por facturar] + [EM pendiente por facturar] + [FP pendiente por pagar] + [Pago efectuado]
-		formatString: \$\ #,0.###############;-\$\ #,0.###############;\$\ #,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		displayFolder: Vista general
 		lineageTag: 670411b9-5073-45c2-ac7b-7b9f70fe0fbc
 
@@ -17,7 +17,7 @@ table _Medidas
 			    ),
 			    Fact_ordenes_de_compra[Cantidad abierta restante] * Fact_ordenes_de_compra[Precio]
 			)
-		formatString: \$\ #,0.###############;-\$\ #,0.###############;\$\ #,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		displayFolder: Vista general
 		lineageTag: 8f0a5b2e-6c3d-4a1f-9e7b-2d5c4a1f6e30
 
@@ -29,7 +29,7 @@ table _Medidas
 			    SUM ( Fact_entrada_de_mercancia_factura_conformada[Total líneas] ),
 			    ISBLANK ( Fact_entrada_de_mercancia_factura_conformada[Orden de Compra] )
 			)
-		formatString: \$\ #,0.###############;-\$\ #,0.###############;\$\ #,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		displayFolder: Vista general
 		lineageTag: 3c7e1a9d-4f2b-4e8a-b1c6-7a9d2e4f5b81
 
@@ -48,7 +48,7 @@ table _Medidas
 			    VAR PresupuestoMensualProyecto = CALCULATE(SUM(Fact_presupuesto_final[COP]))
 			    RETURN PresupuestoMensualProyecto * MesesTranscurridos
 			)
-		formatString: \$\ #,0.###############;-\$\ #,0.###############;\$\ #,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		displayFolder: Vista general
 		lineageTag: 4e8b1d6a-9c3f-4b7e-a2d5-1f6c8a3e9b52
 
@@ -60,7 +60,7 @@ table _Medidas
 			    [Consumo vista],
 			    [Presupuesto vista]
 			)
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		displayFolder: Vista general
 		lineageTag: 1c3f2ff4-de6d-4225-b8e6-65568f734d8e
 
@@ -70,7 +70,7 @@ table _Medidas
 			    [Presupuesto vista] - [Consumo vista],
 			    0
 			)
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		displayFolder: Vista general
 		lineageTag: 938ed00c-7383-4052-8cbc-3ab05f4fd7a4
 
@@ -95,7 +95,7 @@ table _Medidas
 	measure 'Disponible Anual' =
 			
 			[Presupuesto vista] - [Consumo Total]
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		displayFolder: Vista general
 		lineageTag: 3f6e0ef4-cb6e-4941-bb12-f3e69c945a5f
 
@@ -108,7 +108,7 @@ table _Medidas
 			    'Fact_solicitud_de_pedido'[Línea cerrada manualmente] = "N",
 			    'Fact_solicitud_de_pedido'[Clase de documento de destino] = -1
 			)
-		formatString: \$\ #,0.###############;-\$\ #,0.###############;\$\ #,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		displayFolder: Vista general
 		lineageTag: b3a80cd9-824c-423b-ba1a-6256e30e515f
 
@@ -122,7 +122,7 @@ table _Medidas
 			    'Fact_entrada_de_mercancia_factura_conformada'[Clase de documento de destino] = -1,
 			    NOT ISBLANK ( 'Fact_entrada_de_mercancia_factura_conformada'[Orden de Compra] )
 			)
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		displayFolder: Vista general
 		lineageTag: fa641be4-2fdd-4ac9-b8a5-5d432beb4cff
 
@@ -133,7 +133,7 @@ table _Medidas
 			    NOT ISBLANK ( 'Fact_stg_solped_oc_fc_em_fp_pe'[No.Factura SAP] ),
 			    ISBLANK ( 'Fact_stg_solped_oc_fc_em_fp_pe'[No. Pago SAP] )
 			)
-		formatString: \$\ #,0.###############;-\$\ #,0.###############;\$\ #,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		displayFolder: Vista general
 		lineageTag: 67cb2ad0-3c24-47ac-92de-44cca1ac0036
 
@@ -145,14 +145,14 @@ table _Medidas
 			    SUM ( 'Fact_stg_solped_oc_fc_em_fp_pe'[Total líneas_19] ),
 			    NOT ISBLANK ( 'Fact_stg_solped_oc_fc_em_fp_pe'[No. Pago SAP] )
 			)
-		formatString: \$\ #,0.###############;-\$\ #,0.###############;\$\ #,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		displayFolder: Vista general
 		lineageTag: 065323f5-3aa3-4986-8118-1c352b0b9025
 
 		annotation PBI_FormatHint = {"currencyCulture":"es-CO"}
 
 	measure 'Consumo detalle' = SUM ( Fact_bitacora_documental[Valor total] )
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		displayFolder: Detalle documental
 		lineageTag: 18a48220-c5ad-4ffd-bc94-8d84cb5d8ac9
 
@@ -625,7 +625,7 @@ table _Medidas
 			SWITCH ( [Estado alerta],
 			    "Sobrepresupuestada", [Consumo Total] - [Presupuesto vista],
 			    "Sin presupuesto", [Consumo Total] )
-		formatString: \$#,0;(\$#,0);\$#,0
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		lineageTag: 358512ba-796f-4ff0-afa0-27f84d164d11
 
 		annotation PBI_FormatHint = {"currencyCulture":"es-US"}
@@ -701,7 +701,7 @@ table _Medidas
 			            )
 			        VAR _pref = SWITCH ( _o, 1, "SOLPED ", 2, "SOLPED ", 3, "OC ", 4, "FC ", 5, "EM ", 6, "Factura " )
 			        VAR _val =
-			            IF ( _v >= 1E6, "$ " & FORMAT ( _v / 1E6, "#,##0.0" ) & " M", "$ " & FORMAT ( _v, "#,##0" ) )
+			            IF ( _v >= 1E6, "$ " & FORMAT ( _v / 1E6, "#,##0.0" ) & " mill.", "$ " & FORMAT ( _v, "#,##0" ) )
 			        VAR _prov =
 			            SUBSTITUTE ( SUBSTITUTE ( 'Notificaciones gestion'[Proveedor / descripción] & "", "&", "&amp;" ), "<", "&lt;" )
 			        VAR _ree = 'Notificaciones gestion'[Línea REE] & ""
@@ -806,7 +806,7 @@ table _Medidas
 			        5, [FP pendiente por pagar],
 			        6, [Pago efectuado]
 			    )
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		lineageTag: 91a1fe49-b3ee-4e36-a7e4-1d827c0ca9da
 
 	measure 'Consumo vista' =
@@ -816,7 +816,7 @@ table _Medidas
 			    SUMX ( VALUES ( Dim_etapa[Orden etapa] ), [Valor etapa] ),
 			    [Consumo Total]
 			)
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		lineageTag: 80de75a4-9e3c-4c50-9288-1331afed932e
 
 	measure 'Presupuesto Contrato' =
@@ -827,7 +827,7 @@ table _Medidas
 			    VAR _plazo   = COALESCE ( CALCULATE ( MAX ( Dim_proyecto[Plazo meses] ) ), 12 )
 			    RETURN _mensual * _plazo
 			)
-		formatString: \$\ #,0.###############;-\$\ #,0.###############;\$\ #,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		displayFolder: Vista general
 		lineageTag: 5c6a8f06-0fb0-4a29-90cc-c439628fe1c1
 
@@ -839,7 +839,7 @@ table _Medidas
 			    VALUES ( Dim_proyecto[Id proyecto] ),
 			    CALCULATE ( SUM ( Fact_presupuesto_final[COP] ) ) * 12
 			)
-		formatString: \$\ #,0.###############;-\$\ #,0.###############;\$\ #,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		displayFolder: Vista general
 		lineageTag: b9ea4c4f-117d-41f8-9bda-bed4305413fe
 
@@ -881,7 +881,7 @@ table _Medidas
 		lineageTag: 3ac0bb75-a183-467b-9398-84cdb996796d
 
 	measure 'Presupuesto mensual' = SUM ( Fact_presupuesto_final[COP] )
-		formatString: \$\ #,0.###############;-\$\ #,0.###############;\$\ #,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		displayFolder: Vista general
 		lineageTag: 020e385e-2748-4f3a-981e-39905f3201cc
 

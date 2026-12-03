@@ -377,7 +377,7 @@ table Fact_ordenes_de_compra
 
 	column Precio
 		dataType: decimal
-		formatString: \$\ #,0.###############;-\$\ #,0.###############;\$\ #,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		lineageTag: 01c3e34c-db20-4b77-8d9d-6e3fdb666059
 		summarizeBy: sum
 		sourceColumn: Precio
@@ -388,7 +388,7 @@ table Fact_ordenes_de_compra
 
 	column 'Total Líneas OC'
 		dataType: decimal
-		formatString: \$\ #,0.###############;-\$\ #,0.###############;\$\ #,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		lineageTag: 42efbf7f-a79e-451c-90b3-68f4a50d24a0
 		summarizeBy: sum
 		sourceColumn: Total Líneas OC

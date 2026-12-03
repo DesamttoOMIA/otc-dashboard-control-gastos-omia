@@ -31,7 +31,7 @@ table Fact_presupuesto_final
 
 	column COP
 		dataType: decimal
-		formatString: \$\ #,0.###############;-\$\ #,0.###############;\$\ #,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		lineageTag: 35426d13-ffb6-487f-bf0d-dcab67582e6a
 		summarizeBy: sum
 		sourceColumn: COP

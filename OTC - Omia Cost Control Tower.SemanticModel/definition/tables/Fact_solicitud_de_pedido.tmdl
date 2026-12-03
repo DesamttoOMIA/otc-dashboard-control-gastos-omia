@@ -172,7 +172,7 @@ table Fact_solicitud_de_pedido
 
 	column 'Total líneas'
 		dataType: decimal
-		formatString: \$#,0;(\$#,0);\$#,0
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		lineageTag: 368cbd8e-6328-4487-bdf8-64f6a75d2a8a
 		summarizeBy: sum
 		sourceColumn: Total líneas

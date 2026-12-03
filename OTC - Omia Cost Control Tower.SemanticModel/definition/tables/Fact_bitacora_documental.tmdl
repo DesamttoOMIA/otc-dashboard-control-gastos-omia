@@ -126,13 +126,14 @@ table Fact_bitacora_documental
 
 	column 'Valor total'
 		dataType: double
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		lineageTag: 00892f1b-6738-460d-a2dd-eb532bcdc14e
 		summarizeBy: sum
 		sourceColumn: Valor total
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+		annotation PBI_FormatHint = {"isCustom":true}
 
 	column Responsable
 		dataType: string

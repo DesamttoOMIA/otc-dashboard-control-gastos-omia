@@ -73,7 +73,7 @@ table Fact_stg_solped_oc_fc_em_fp_pe
 
 	column 'Total líneas'
 		dataType: decimal
-		formatString: \$\ #,0.###############;-\$\ #,0.###############;\$\ #,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		lineageTag: c29e97b2-48d8-4450-b4ce-64d0555c6a5f
 		summarizeBy: sum
 		sourceColumn: Total líneas
@@ -172,7 +172,7 @@ table Fact_stg_solped_oc_fc_em_fp_pe
 
 	column 'Total líneas_5'
 		dataType: decimal
-		formatString: \$\ #,0.###############;-\$\ #,0.###############;\$\ #,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		lineageTag: c438602c-fd9f-4188-9761-8510db97e65a
 		summarizeBy: sum
 		sourceColumn: Total líneas_5
@@ -255,7 +255,7 @@ table Fact_stg_solped_oc_fc_em_fp_pe
 
 	column 'Total líneas_12'
 		dataType: decimal
-		formatString: \$\ #,0.###############;-\$\ #,0.###############;\$\ #,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		lineageTag: c1ffb5ba-2a37-44ff-9940-f3044fdfc2ef
 		summarizeBy: sum
 		sourceColumn: Total líneas_12
@@ -330,7 +330,7 @@ table Fact_stg_solped_oc_fc_em_fp_pe
 
 	column 'Total líneas_19'
 		dataType: decimal
-		formatString: \$\ #,0.###############;-\$\ #,0.###############;\$\ #,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		lineageTag: a350e5b7-bc1d-4ab6-8911-d5898f240f41
 		summarizeBy: sum
 		sourceColumn: Total líneas_19
