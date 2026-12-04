@@ -126,13 +126,14 @@ table Fact_bitacora_documental
 
 	column 'Valor total'
 		dataType: double
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		lineageTag: 00892f1b-6738-460d-a2dd-eb532bcdc14e
 		summarizeBy: sum
 		sourceColumn: Valor total
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+		annotation PBI_FormatHint = {"isCustom":true}
 
 	column Responsable
 		dataType: string
@@ -198,7 +199,7 @@ table Fact_bitacora_documental
 
 	column 'Fecha entrega OC'
 		dataType: dateTime
-		formatString: Long Date
+		formatString: Short Date
 		lineageTag: 9fc3aef3-6ca4-4d4b-8889-946a7574aa83
 		summarizeBy: none
 		sourceColumn: Fecha entrega OC
@@ -291,6 +292,37 @@ table Fact_bitacora_documental
 		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic
+
+	column 'Fecha última EM'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: e3711cb6-686b-4cee-8680-62fff264cbd2
+		summarizeBy: none
+		sourceColumn: Fecha última EM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Nota de entrada'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b8639f5-595b-480f-9c17-90b5b56e852b
+		summarizeBy: sum
+		sourceColumn: Nota de entrada
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fecha factura'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: ace90127-c0b4-47d8-8c28-6e6926c93168
+		summarizeBy: none
+		sourceColumn: Fecha factura
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	partition Fact_bitacora_documental = m
 		mode: import

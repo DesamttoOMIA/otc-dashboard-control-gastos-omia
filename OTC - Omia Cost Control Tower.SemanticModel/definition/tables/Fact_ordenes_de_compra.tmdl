@@ -377,7 +377,7 @@ table Fact_ordenes_de_compra
 
 	column Precio
 		dataType: decimal
-		formatString: \$\ #,0.###############;-\$\ #,0.###############;\$\ #,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		lineageTag: 01c3e34c-db20-4b77-8d9d-6e3fdb666059
 		summarizeBy: sum
 		sourceColumn: Precio
@@ -388,7 +388,7 @@ table Fact_ordenes_de_compra
 
 	column 'Total Líneas OC'
 		dataType: decimal
-		formatString: \$\ #,0.###############;-\$\ #,0.###############;\$\ #,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		lineageTag: 42efbf7f-a79e-451c-90b3-68f4a50d24a0
 		summarizeBy: sum
 		sourceColumn: Total Líneas OC
@@ -518,19 +518,19 @@ table Fact_ordenes_de_compra
 
 		annotation SummarizationSetBy = Automatic
 
-	column Comentarios
-		dataType: string
-		lineageTag: ef6f0e3f-f388-4336-8b98-8ebefc55f5c2
-		summarizeBy: none
-		sourceColumn: Comentarios
-
-		annotation SummarizationSetBy = Automatic
-
 	column 'Código de condiciones de pago_1'
 		dataType: string
 		lineageTag: 0bf1fcad-521c-49b6-a5ba-1f7d2df701ab
 		summarizeBy: none
 		sourceColumn: Código de condiciones de pago_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comentarios
+		dataType: string
+		lineageTag: ef6f0e3f-f388-4336-8b98-8ebefc55f5c2
+		summarizeBy: none
+		sourceColumn: Comentarios
 
 		annotation SummarizationSetBy = Automatic
 

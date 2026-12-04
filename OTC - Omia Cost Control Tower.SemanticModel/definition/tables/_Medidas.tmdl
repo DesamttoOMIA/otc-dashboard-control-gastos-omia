@@ -2,7 +2,7 @@ table _Medidas
 	lineageTag: 4083414b-79ed-4e5c-8305-daebc257801b
 
 	measure 'Consumo Total' = [SOLPED pendiente por ordenar] + [OC pendiente por recibir] + [FC pendiente por facturar] + [EM pendiente por facturar] + [FP pendiente por pagar] + [Pago efectuado]
-		formatString: \$\ #,0.###############;-\$\ #,0.###############;\$\ #,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		displayFolder: Vista general
 		lineageTag: 670411b9-5073-45c2-ac7b-7b9f70fe0fbc
 
@@ -17,7 +17,7 @@ table _Medidas
 			    ),
 			    Fact_ordenes_de_compra[Cantidad abierta restante] * Fact_ordenes_de_compra[Precio]
 			)
-		formatString: \$\ #,0.###############;-\$\ #,0.###############;\$\ #,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		displayFolder: Vista general
 		lineageTag: 8f0a5b2e-6c3d-4a1f-9e7b-2d5c4a1f6e30
 
@@ -29,7 +29,7 @@ table _Medidas
 			    SUM ( Fact_entrada_de_mercancia_factura_conformada[Total líneas] ),
 			    ISBLANK ( Fact_entrada_de_mercancia_factura_conformada[Orden de Compra] )
 			)
-		formatString: \$\ #,0.###############;-\$\ #,0.###############;\$\ #,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		displayFolder: Vista general
 		lineageTag: 3c7e1a9d-4f2b-4e8a-b1c6-7a9d2e4f5b81
 
@@ -48,7 +48,7 @@ table _Medidas
 			    VAR PresupuestoMensualProyecto = CALCULATE(SUM(Fact_presupuesto_final[COP]))
 			    RETURN PresupuestoMensualProyecto * MesesTranscurridos
 			)
-		formatString: \$\ #,0.###############;-\$\ #,0.###############;\$\ #,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		displayFolder: Vista general
 		lineageTag: 4e8b1d6a-9c3f-4b7e-a2d5-1f6c8a3e9b52
 
@@ -60,7 +60,7 @@ table _Medidas
 			    [Consumo vista],
 			    [Presupuesto vista]
 			)
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		displayFolder: Vista general
 		lineageTag: 1c3f2ff4-de6d-4225-b8e6-65568f734d8e
 
@@ -70,7 +70,7 @@ table _Medidas
 			    [Presupuesto vista] - [Consumo vista],
 			    0
 			)
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		displayFolder: Vista general
 		lineageTag: 938ed00c-7383-4052-8cbc-3ab05f4fd7a4
 
@@ -95,7 +95,7 @@ table _Medidas
 	measure 'Disponible Anual' =
 			
 			[Presupuesto vista] - [Consumo Total]
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		displayFolder: Vista general
 		lineageTag: 3f6e0ef4-cb6e-4941-bb12-f3e69c945a5f
 
@@ -108,7 +108,7 @@ table _Medidas
 			    'Fact_solicitud_de_pedido'[Línea cerrada manualmente] = "N",
 			    'Fact_solicitud_de_pedido'[Clase de documento de destino] = -1
 			)
-		formatString: \$\ #,0.###############;-\$\ #,0.###############;\$\ #,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		displayFolder: Vista general
 		lineageTag: b3a80cd9-824c-423b-ba1a-6256e30e515f
 
@@ -122,7 +122,7 @@ table _Medidas
 			    'Fact_entrada_de_mercancia_factura_conformada'[Clase de documento de destino] = -1,
 			    NOT ISBLANK ( 'Fact_entrada_de_mercancia_factura_conformada'[Orden de Compra] )
 			)
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		displayFolder: Vista general
 		lineageTag: fa641be4-2fdd-4ac9-b8a5-5d432beb4cff
 
@@ -133,7 +133,7 @@ table _Medidas
 			    NOT ISBLANK ( 'Fact_stg_solped_oc_fc_em_fp_pe'[No.Factura SAP] ),
 			    ISBLANK ( 'Fact_stg_solped_oc_fc_em_fp_pe'[No. Pago SAP] )
 			)
-		formatString: \$\ #,0.###############;-\$\ #,0.###############;\$\ #,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		displayFolder: Vista general
 		lineageTag: 67cb2ad0-3c24-47ac-92de-44cca1ac0036
 
@@ -145,14 +145,14 @@ table _Medidas
 			    SUM ( 'Fact_stg_solped_oc_fc_em_fp_pe'[Total líneas_19] ),
 			    NOT ISBLANK ( 'Fact_stg_solped_oc_fc_em_fp_pe'[No. Pago SAP] )
 			)
-		formatString: \$\ #,0.###############;-\$\ #,0.###############;\$\ #,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		displayFolder: Vista general
 		lineageTag: 065323f5-3aa3-4986-8118-1c352b0b9025
 
 		annotation PBI_FormatHint = {"currencyCulture":"es-CO"}
 
 	measure 'Consumo detalle' = SUM ( Fact_bitacora_documental[Valor total] )
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		displayFolder: Detalle documental
 		lineageTag: 18a48220-c5ad-4ffd-bc94-8d84cb5d8ac9
 
@@ -239,15 +239,37 @@ table _Medidas
 			VAR _toc  =
 			    SWITCH ( SELECTEDVALUE ( Fact_bitacora_documental[Tipo de OC] ),
 			        1, "Normal", 2, "Cto. marco / Ac. global", 3, "Larga vigencia", "" )
+			VAR _fUEM = SELECTEDVALUE ( Fact_bitacora_documental[Fecha última EM] )   // 3.1: última nota de entrada de la línea
+			VAR _fDoc = SELECTEDVALUE ( Fact_bitacora_documental[Fecha documento] )   // fecha del documento en su etapa
 			
-			// Campos de EM / facturas
+			// Campos de EM / facturas / pagos
 			VAR _sinFac = ISBLANK ( _fac ) || _fac = 0
+			VAR _nEM  = SELECTEDVALUE ( Fact_bitacora_documental[Nota de entrada] )   // 3.6: nota de entrada de la línea
+			VAR _fFac = SELECTEDVALUE ( Fact_bitacora_documental[Fecha factura] )     // 3.7: creación de la factura
+			// Plazo de crédito: dígitos del texto de condiciones de pago (ej. "CREDITO 60 DIAS" -> 60)
+			VAR _tPago = _pago & ""
+			VAR _dPago =
+			    IF ( LEN ( _tPago ) = 0, "",
+			        CONCATENATEX (
+			            FILTER ( GENERATESERIES ( 1, LEN ( _tPago ) ),
+			                MID ( _tPago, [Value], 1 ) IN { "0", "1", "2", "3", "4", "5", "6", "7", "8", "9" } ),
+			            MID ( _tPago, [Value], 1 ), "", [Value], ASC ) )
+			VAR _plazo = IF ( _dPago = "", BLANK (), VALUE ( _dPago ) )
+			VAR _vFac  = IF ( NOT ISBLANK ( _plazo ) && NOT ISBLANK ( _fFac ), _fFac + _plazo )   // vencimiento de la factura
+			VAR _colVenc =
+			    IF ( ISBLANK ( _vFac ), "#333",
+			        IF ( _hoy > _vFac, "#C62828",
+			            IF ( INT ( _vFac - _hoy ) <= 7, "#F8AA00", "#1B4379" ) ) )
+			VAR _dPagoVenc = IF ( NOT ISBLANK ( _vFac ) && NOT ISBLANK ( _fDoc ), INT ( _fDoc - _vFac ) )   // >0: pagada tarde
 			
 			VAR _est =
 			    SWITCH ( _tipo,
 			        "SOLPED", "Solicitud aprobada, pendiente de convertir en OC",
-			        "Orden de compra", IF ( _pend, "Costo comprometido pendiente de convertir en EM", _estAct ),
-			        "Entrada de mercancía", IF ( _sinFac, "Costo recibido pendiente de facturar", _estAct ),
+			        "Orden de compra", IF ( _pend, "OC abierta, pendiente de recepción", _estAct ),
+			        "Entrada de mercancía", IF ( _sinFac, "Nota de entrada pendiente de factura", _estAct ),
+			        "Factura de proveedor", "Factura pendiente de pago",
+			        "Pago efectuado", "Factura pagada",
+			        "Pago", "Factura pagada",
 			        _estAct
 			    )
 			
@@ -266,20 +288,31 @@ table _Medidas
 			    & IF ( NOT ISBLANK ( _comp ), _a & "Comprador" & _b & _comp & _c, "" )
 			    & IF ( NOT ISBLANK ( _adj ),  _a & "A. directa" & _b & _adj & _c, "" )
 			
+			// 3.1 / 3.2: tooltip de OC con recepción, días desde la última nota de entrada y fechas de referencia
 			VAR _filasOC =
-			    IF ( NOT ISBLANK ( _dias ), _a & "Días sin recibir" & _b & _dias & " días" & _c, "" )
+			    _a & "Recepción" & _b
+			        & IF ( _pct > 0,
+			            "<span style='color:#F8AA00'>Recepción parcial</span>",
+			            "<span style='color:#1B4379'>Sin recepción</span>" ) & _c
+			    & IF ( NOT ISBLANK ( _dias ), _a & "Días sin nota de entrada" & _b & _dias & " días" & _c, "" )
+			    & _a & "Fecha última nota de entrada" & _b
+			        & IF ( NOT ISBLANK ( _fUEM ),
+			            FORMAT ( _fUEM, "dd/MM/yyyy" ),
+			            "<span style='color:#9E9E9E;font-weight:400'>Sin entradas</span>" ) & _c
 			    & IF ( NOT ISBLANK ( _pct ), _a & "% entrega" & _b & FORMAT ( _pct, "0%" ) & _c, "" )
+			    & IF ( NOT ISBLANK ( _fDoc ), _a & "Creación OC" & _b & FORMAT ( _fDoc, "dd/MM/yyyy" ) & _c, "" )
 			    & IF ( _toc <> "", _a & "Tipo de OC" & _b & _toc & _c, "" )
 			    & IF ( NOT ISBLANK ( _comp ), _a & "Comprador" & _b & _comp & _c, "" )
 			    & IF ( NOT ISBLANK ( _sol ), _a & "SOLPED origen" & _b & _sol & _c, "" )
 			
+			// 3.6 / 3.7: tarjeta de entrada de mercancía
 			VAR _filasEM =
-			    IF ( NOT ISBLANK ( _dias ), _a & "Días sin facturar" & _b & _dias & " días" & _c, "" )
+			    IF ( NOT ISBLANK ( _dias ), _a & "Días sin factura" & _b & _dias & " días" & _c, "" )
+			    & IF ( NOT ISBLANK ( _fDoc ), _a & "Fecha nota de entrada" & _b & FORMAT ( _fDoc, "dd/MM/yyyy" ) & _c, "" )
+			    & IF ( NOT ISBLANK ( _pago ), _a & "Cond. de pago" & _b & _pago & _c, "" )
 			    & IF ( NOT ISBLANK ( _oc ),   _a & "OC asociada" & _b & _oc & _c, "" )
 			    & IF ( NOT ISBLANK ( _sol ),  _a & "SOLPED origen" & _b & _sol & _c, "" )
-			    & IF ( NOT ISBLANK ( _resp ), _a & "Solicitante" & _b & _resp & _c, "" )
-			    & IF ( NOT ISBLANK ( _pago ), _a & "Cond. de pago" & _b & _pago & _c, "" )
-			    & IF ( NOT ISBLANK ( _comp ), _a & "Comprador" & _b & _comp & _c, "" )
+			    & IF ( NOT ISBLANK ( _resp ), _a & "Registrada por" & _b & _resp & _c, "" )
 			
 			VAR _filasFC =
 			    IF ( NOT ISBLANK ( _dias ), _a & "Días en la etapa" & _b & _dias & " días" & _c, "" )
@@ -289,21 +322,28 @@ table _Medidas
 			    & IF ( NOT _sinFac, _a & "Factura" & _b & _fac & _c, "" )
 			    & IF ( NOT ISBLANK ( _comp ), _a & "Comprador" & _b & _comp & _c, "" )
 			
+			// 3.6 / 3.7: tarjeta de factura de proveedor (pendiente de pago)
 			VAR _filasFP =
-			    IF ( NOT ISBLANK ( _dias ), _a & "Días en la etapa" & _b & _dias & " días" & _c, "" )
-			    & IF ( NOT ISBLANK ( _sol ),  _a & "SOLPED origen" & _b & _sol & _c, "" )
-			    & IF ( NOT ISBLANK ( _oc ),   _a & "OC asociada" & _b & _oc & _c, "" )
-			    & IF ( NOT _sinFac,           _a & "Factura asociada" & _b & _fac & _c, "" )
-			    & IF ( NOT ISBLANK ( _resp ), _a & "Solicitante" & _b & _resp & _c, "" )
+			    IF ( NOT ISBLANK ( _dias ), _a & "Días sin pago registrado" & _b & _dias & " días" & _c, "" )
+			    & IF ( NOT ISBLANK ( _fFac ), _a & "Fecha factura" & _b & FORMAT ( _fFac, "dd/MM/yyyy" ) & _c, "" )
 			    & IF ( NOT ISBLANK ( _pago ), _a & "Cond. de pago" & _b & _pago & _c, "" )
-			    & IF ( NOT ISBLANK ( _comp ), _a & "Comprador" & _b & _comp & _c, "" )
-			
-			VAR _filasPG =
-			    IF ( NOT ISBLANK ( _sol ),  _a & "SOLPED origen" & _b & _sol & _c, "" )
+			    & IF ( NOT ISBLANK ( _vFac ), _a & "Vencimiento" & _b
+			        & "<span style='color:" & _colVenc & "'>" & FORMAT ( _vFac, "dd/MM/yyyy" ) & "</span>" & _c, "" )
+			    & IF ( NOT ISBLANK ( _nEM ),  _a & "Nota de entrada" & _b & _nEM & _c, "" )
 			    & IF ( NOT ISBLANK ( _oc ),   _a & "OC asociada" & _b & _oc & _c, "" )
-			    & IF ( NOT _sinFac,           _a & "Factura asociada" & _b & _fac & _c, "" )
-			    & IF ( NOT ISBLANK ( _resp ), _a & "Solicitante" & _b & _resp & _c, "" )
-			    & IF ( NOT ISBLANK ( _comp ), _a & "Comprador" & _b & _comp & _c, "" )
+			
+			// 3.6 / 3.7: tarjeta de pago efectuado
+			VAR _filasPG =
+			    IF ( NOT ISBLANK ( _fDoc ), _a & "Fecha de pago" & _b & FORMAT ( _fDoc, "dd/MM/yyyy" ) & _c, "" )
+			    & IF ( NOT _sinFac,           _a & "Factura" & _b & _fac & _c, "" )
+			    & IF ( NOT ISBLANK ( _fFac ), _a & "Fecha factura" & _b & FORMAT ( _fFac, "dd/MM/yyyy" ) & _c, "" )
+			    & IF ( NOT ISBLANK ( _pago ), _a & "Cond. de pago" & _b & _pago & _c, "" )
+			    & IF ( NOT ISBLANK ( _dPagoVenc ), _a & "Pago vs. vencimiento" & _b
+			        & IF ( _dPagoVenc <= 0,
+			            "<span style='color:#1B4379'>Pagada a tiempo</span>",
+			            "<span style='color:#C62828'>" & _dPagoVenc & IF ( _dPagoVenc = 1, " día después", " días después" ) & "</span>" ) & _c, "" )
+			    & IF ( NOT ISBLANK ( _nEM ),  _a & "Nota de entrada" & _b & _nEM & _c, "" )
+			    & IF ( NOT ISBLANK ( _oc ),   _a & "OC asociada" & _b & _oc & _c, "" )
 			    
 			VAR _filas =
 			    SWITCH ( _tipo,
@@ -585,7 +625,7 @@ table _Medidas
 			SWITCH ( [Estado alerta],
 			    "Sobrepresupuestada", [Consumo Total] - [Presupuesto vista],
 			    "Sin presupuesto", [Consumo Total] )
-		formatString: \$#,0;(\$#,0);\$#,0
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		lineageTag: 358512ba-796f-4ff0-afa0-27f84d164d11
 
 		annotation PBI_FormatHint = {"currencyCulture":"es-US"}
@@ -642,6 +682,13 @@ table _Medidas
 			    "<div style='display:flex;align-items:center;gap:8px;margin-bottom:8px'>" & _bell
 			        & "<span style='font-size:14px;font-weight:700;color:#1B2433'>Notificaciones de gestión</span>"
 			        & "<span style='font-size:13px;color:#5A6475'>· " & _n & IF ( _n = 1, " notificación", " notificaciones" ) & "</span></div>"
+			VAR _regla = SELECTEDVALUE ( 'Notificaciones gestion'[Regla] )
+			VAR _reglaH =
+			    IF (
+			        ISBLANK ( _regla ),
+			        "",
+			        "<div style='font-size:11.5px;color:#5A6475;margin:-4px 0 8px 24px'><span style='font-weight:600'>Regla:</span> " & _regla & "</div>"
+			    )
 			VAR _tarjetas =
 			    CONCATENATEX (
 			        _t,
@@ -655,20 +702,21 @@ table _Medidas
 			                1, "SOLPED sin OC",
 			                2, IF ( CONTAINSSTRING ( _det, "sobre" ), "SOLPED · línea sobrepresup.", "SOLPED · línea sin ppto" ),
 			                3, "OC más cara que SOLPED",
-			                4, "Factura conformada",
-			                5, "EM sin factura",
-			                6, IF ( LEFT ( _det, 7 ) = "Vencida", "Factura vencida", "Factura por vencer" )
+			                4, "OC sin nota de entrada",
+			                5, "Factura conformada",
+			                6, "EM sin factura",
+			                7, IF ( LEFT ( _det, 7 ) = "Vencida", "Factura vencida", "Factura por vencer" )
 			            )
-			        VAR _pref = SWITCH ( _o, 1, "SOLPED ", 2, "SOLPED ", 3, "OC ", 4, "FC ", 5, "EM ", 6, "Factura " )
+			        VAR _pref = SWITCH ( _o, 1, "SOLPED ", 2, "SOLPED ", 3, "OC ", 4, "OC ", 5, "FC ", 6, "EM ", 7, "Factura " )
 			        VAR _val =
-			            IF ( _v >= 1E6, "$ " & FORMAT ( _v / 1E6, "#,##0.0" ) & " M", "$ " & FORMAT ( _v, "#,##0" ) )
+			            IF ( _v >= 1E6, "$ " & FORMAT ( _v / 1E6, "#,##0.0" ) & " mill.", "$ " & FORMAT ( _v, "#,##0" ) )
 			        VAR _prov =
 			            SUBSTITUTE ( SUBSTITUTE ( 'Notificaciones gestion'[Proveedor / descripción] & "", "&", "&amp;" ), "<", "&lt;" )
 			        VAR _ree = 'Notificaciones gestion'[Línea REE] & ""
 			        VAR _detH = SUBSTITUTE ( SUBSTITUTE ( _det, "&", "&amp;" ), "<", "&lt;" )
 			        VAR _pillDias =
 			            IF (
-			                ISBLANK ( _d ) || _o = 6,
+			                ISBLANK ( _d ) || _o = 7,
 			                "",
 			                "<span style='font-size:10.5px;font-weight:600;color:#3A4352;background:#EEF1F5;border-radius:999px;padding:0 7px;white-space:nowrap'>" & _d & " d</span>"
 			            )
@@ -692,7 +740,7 @@ table _Medidas
 			    "<div style='font-size:12px;color:#5A6475;padding:12px;border:1px dashed #C9D1DC;border-radius:6px'>Sin notificaciones de gestión en este corte.</div>"
 			RETURN
 			    "<div style='font-family:Segoe UI,sans-serif;height:100%;overflow-y:auto;padding-right:4px'>"
-			        & _cab & IF ( _n = 0, _vacio, _tarjetas ) & "</div>"
+			        & _cab & _reglaH & IF ( _n = 0, _vacio, _tarjetas ) & "</div>"
 		lineageTag: 06c58a44-0d3d-4534-a8b6-cdaa7939c69a
 
 	measure '% Presupuesto tarjeta' =
@@ -766,7 +814,7 @@ table _Medidas
 			        5, [FP pendiente por pagar],
 			        6, [Pago efectuado]
 			    )
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		lineageTag: 91a1fe49-b3ee-4e36-a7e4-1d827c0ca9da
 
 	measure 'Consumo vista' =
@@ -776,7 +824,7 @@ table _Medidas
 			    SUMX ( VALUES ( Dim_etapa[Orden etapa] ), [Valor etapa] ),
 			    [Consumo Total]
 			)
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		lineageTag: 80de75a4-9e3c-4c50-9288-1331afed932e
 
 	measure 'Presupuesto Contrato' =
@@ -787,7 +835,7 @@ table _Medidas
 			    VAR _plazo   = COALESCE ( CALCULATE ( MAX ( Dim_proyecto[Plazo meses] ) ), 12 )
 			    RETURN _mensual * _plazo
 			)
-		formatString: \$\ #,0.###############;-\$\ #,0.###############;\$\ #,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		displayFolder: Vista general
 		lineageTag: 5c6a8f06-0fb0-4a29-90cc-c439628fe1c1
 
@@ -799,7 +847,7 @@ table _Medidas
 			    VALUES ( Dim_proyecto[Id proyecto] ),
 			    CALCULATE ( SUM ( Fact_presupuesto_final[COP] ) ) * 12
 			)
-		formatString: \$\ #,0.###############;-\$\ #,0.###############;\$\ #,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		displayFolder: Vista general
 		lineageTag: b9ea4c4f-117d-41f8-9bda-bed4305413fe
 
@@ -841,7 +889,7 @@ table _Medidas
 		lineageTag: 3ac0bb75-a183-467b-9398-84cdb996796d
 
 	measure 'Presupuesto mensual' = SUM ( Fact_presupuesto_final[COP] )
-		formatString: \$\ #,0.###############;-\$\ #,0.###############;\$\ #,0.###############
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		displayFolder: Vista general
 		lineageTag: 020e385e-2748-4f3a-981e-39905f3201cc
 
@@ -891,6 +939,17 @@ table _Medidas
 
 	measure 'Color badge alertas' = IF ( VALUE ( [Alertas texto] ) > 0, "#E7344C", "#FFFFFF00" )
 		lineageTag: 5a0cec3d-0497-4098-b54d-099055345135
+
+	measure '% pendiente' =
+			
+			VAR _p = SELECTEDVALUE ( Fact_bitacora_documental[% entrega] )
+			VAR _n = IF ( _p > 1, _p / 100, _p )
+			VAR _v = MIN ( MAX ( _n, 0 ), 1 )
+			RETURN
+			    IF ( ISBLANK ( _p ), BLANK (), 1 - _v )
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		displayFolder: Detalle documental
+		lineageTag: fffea6c4-bae1-4268-8a52-d88af3a1c860
 
 	partition _Medidas = m
 		mode: import

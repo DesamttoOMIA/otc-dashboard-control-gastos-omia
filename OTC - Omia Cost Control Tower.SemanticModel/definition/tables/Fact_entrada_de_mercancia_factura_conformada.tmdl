@@ -235,7 +235,7 @@ table Fact_entrada_de_mercancia_factura_conformada
 
 	column 'Total líneas'
 		dataType: double
-		formatString: \$#,0;(\$#,0);\$#,0
+		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		lineageTag: 1562fd27-1c13-45cb-a105-a76f85d4f02b
 		summarizeBy: sum
 		sourceColumn: Total líneas
