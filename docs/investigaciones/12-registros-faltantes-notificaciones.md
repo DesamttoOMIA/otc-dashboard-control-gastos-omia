@@ -14,6 +14,11 @@ de la solicitud.
 Las demás etapas usan ventanas de negocio (7 días), filtros duros de carga
 (documentos que no llegan al modelo) o simplemente no tienen alerta.
 
+> **Actualización (3.9, #18).** Después de esta investigación se agregó la
+> alerta «OC sin nota de entrada» (umbral de 30 días) y el panel muestra la
+> regla de cada grupo cuando se filtra un tipo de notificación. Ver
+> [Transparencia de las reglas en el panel](#transparencia-de-las-reglas-en-el-panel).
+
 ## Cómo se arma el panel
 
 ```
@@ -84,8 +89,12 @@ nombre de la etapa.
   no solo las abiertas).
 - Tabla de Detalle documental: una fila por línea abierta, con el tooltip de
   recepción (`% entrega`, última nota de entrada, fechas).
-- **No existe** una notificación «OC sin nota de entrada»; está en backlog
-  (3.9).
+- Notificación «OC sin nota de entrada» (3.9): OC abiertas con más de 30
+  días sin una nueva nota de entrada. Se agrupa por OC y toma el **mínimo** de
+  `Días en la etapa` entre sus líneas, es decir, los días desde el último
+  movimiento de la OC. El detalle distingue «Sin recepción» (ninguna entrada,
+  días desde la creación) de «Recepción parcial» (días desde la última
+  entrada).
 
 ### Entrada de mercancía / nota de entrada
 
@@ -151,26 +160,31 @@ quedan nulas (por eso `% entrega` solo tiene valor en OC).
 
 ## Reglas de cada grupo de notificación
 
-| Grupo | Regla | Ubicación |
-|---|---|---|
-| SOLPED sin OC | `Tipo = "SOLPED"` y `Días > 10` | `Notificaciones gestion.tmdl` |
-| SOLPED sobre/sin presupuesto | estado presupuestal de la categoría | `Notificaciones gestion.tmdl` |
-| OC más cara que su SOLPED | `Total OC − Total SOLPED > 0` | `Notificaciones gestion.tmdl` |
-| Factura conformada | todas las conformadas | `Notificaciones gestion.tmdl` |
-| Entrada sin factura | `Tipo = "EM"` y `Días > 7` | `Notificaciones gestion.tmdl` |
-| Factura por vencer/vencida | `plazo − días ≤ 7` y plazo no vacío | `Notificaciones gestion.tmdl` |
+| Orden | Grupo | Regla | Ubicación |
+|---|---|---|---|
+| 1 | SOLPED sin OC | `Tipo = "SOLPED"` y `Días > 10` | `Notificaciones gestion.tmdl` |
+| 2 | SOLPED sobre/sin presupuesto | estado presupuestal de la categoría | `Notificaciones gestion.tmdl` |
+| 3 | OC más cara que su SOLPED | `Total OC − Total SOLPED > 0` | `Notificaciones gestion.tmdl` |
+| 4 | OC sin nota de entrada | `Tipo = "Orden de compra"` y `MIN(Días) > 30` por OC | `Notificaciones gestion.tmdl` |
+| 5 | Factura conformada | todas las conformadas | `Notificaciones gestion.tmdl` |
+| 6 | Entrada sin factura | `Tipo = "EM"` y `Días > 7` | `Notificaciones gestion.tmdl` |
+| 7 | Factura por vencer/vencida | `plazo − días ≤ 7` y plazo no vacío | `Notificaciones gestion.tmdl` |
+
+El número de orden se usa también en `Notif gestion html` (distintivo y prefijo
+de cada tarjeta): si se agrega o reordena un grupo, hay que actualizar los dos
+lugares.
 
 ## Reglas que ocultan registros por etapa
 
-No todas las etapas se comportan igual. Solo la notificación de SOLPED usa un
-umbral arbitrario; las demás usan ventanas de negocio o filtros de carga, y la
-OC no tiene alerta propia.
+No todas las etapas se comportan igual. SOLPED y OC sin nota de entrada usan
+umbrales definidos por el equipo; las demás usan ventanas de negocio o filtros
+de carga.
 
 | Etapa | Regla | Tipo | Qué deja fuera |
 |---|---|---|---|
 | SOLPED | `Días > 10` | Umbral arbitrario | Solicitudes de 10 días o menos |
 | OC | `Total OC − Total SOLPED > 0` | Condición de la alerta | OCs sin sobrecosto |
-| OC | No existe alerta de OC sin nota de entrada | Ausencia de alerta | Toda OC que no sea «más cara que su SOLPED» |
+| OC | `MIN(Días en la etapa) > 30` por OC | Umbral por validar con Ingeniería | OC con alguna nota de entrada en los últimos 30 días |
 | EM / nota de entrada | `Días > 7` | Umbral semántico | Entradas de la última semana |
 | EM / nota de entrada | Código de costo sin cruce con `Dim_subseco` | Filtro duro de carga | La EM no llega al modelo |
 | Factura conformada | Sin filtro de días | — | Ninguna |
@@ -186,14 +200,36 @@ OC no tiene alerta propia.
   la definición de la alerta.
 - **Filtros duros:** EM sin subseco y factura sin condiciones de pago. Aquí sí
   se pierden registros antes de cualquier umbral.
-- **Ausencia de alerta:** la OC solo aparece en la comparación contra su
-  SOLPED; no hay aviso de OC sin nota de entrada (backlog 3.9).
+- **Umbral de OC (3.9):** 30 días sin nueva nota de entrada, propuesto como
+  punto de partida y pendiente de validar con Ingeniería. Las OC de servicios
+  podrían no registrar nota de entrada en SAP y quedar siempre en la alerta.
 
 ### Nota sobre la factura de proveedor
 
 El plazo se obtiene concatenando los dígitos del código de condiciones de pago
 (`Notificaciones gestion.tmdl`). Si el código no trae dígitos, la factura no se
 puede ubicar en la ventana de vencimiento y no se lista.
+
+## Transparencia de las reglas en el panel
+
+El origen del issue fue que la regla de cada grupo no era visible: con «SOLPED
+sin OC» se asumía que el panel mostraba todas las SOLPED abiertas. Desde la 3.9,
+`Notificaciones gestion` tiene una columna `Regla` (texto por `Orden`) y
+`Notif gestion html` la muestra bajo el encabezado cuando el filtro «Tipo de
+notificación» deja un solo grupo (`SELECTEDVALUE`). Con «Todas» no se muestra.
+
+| Orden | Texto visible |
+|---|---|
+| 1 | SOLPED con más de 10 días sin orden de compra |
+| 2 | SOLPED cuya línea REE está sin presupuesto o sobrepresupuestada |
+| 3 | Órdenes de compra cuyo valor supera el de su SOLPED |
+| 4 | Órdenes de compra abiertas con más de 30 días sin nota de entrada (desde la creación o la última entrada) |
+| 5 | Todas las facturas conformadas: gasto recibido sin SOLPED ni OC |
+| 6 | Notas de entrada con más de 7 días sin factura de proveedor |
+| 7 | Facturas vencidas o que vencen en 7 días o menos, según su condición de pago |
+
+Si cambia un umbral en el cálculo, hay que actualizar también su texto en la
+columna `Regla`.
 
 ## Revisión de las otras dos categorías del issue
 

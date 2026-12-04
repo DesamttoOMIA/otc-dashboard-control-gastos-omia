@@ -101,6 +101,14 @@ table 'Notificaciones gestion'
 
 		annotation SummarizationSetBy = Automatic
 
+	column Regla
+		lineageTag: a5e42018-4e88-4387-834c-977223417d72
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Regla]
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'Notificaciones gestion' = calculated
 		mode: import
 		source =
@@ -213,11 +221,44 @@ table 'Notificaciones gestion'
 				                    & " (+" & FORMAT ( DIVIDE ( _d, [@sc] ), "0.0%" ) & ") vs. "
 				                    & IF ( [@nsol] > 1, "sus SOLPED", "SOLPED " & FORMAT ( [@sol], "0" ) )
 				    )
+				VAR _ocSinEM =
+				    VAR _ocs =
+				        ADDCOLUMNS (
+				            SUMMARIZE (
+				                FILTER ( Fact_bitacora_documental, Fact_bitacora_documental[Tipo de documento] = "Orden de compra" ),
+				                Fact_bitacora_documental[Proyecto], Fact_bitacora_documental[Tipo de documento], Fact_bitacora_documental[N° documento]
+				            ),
+				            "@valor", CALCULATE ( SUM ( Fact_bitacora_documental[Valor total] ) ),
+				            "@dias", CALCULATE ( MIN ( Fact_bitacora_documental[Días en la etapa] ) ),
+				            "@uem", CALCULATE ( MAX ( Fact_bitacora_documental[Fecha última EM] ) ),
+				            "@prov", CALCULATE ( MAX ( Fact_bitacora_documental[Proveedor] ) ),
+				            "@subseco", CALCULATE ( MAX ( Fact_bitacora_documental[Subseco] ) )
+				        )
+				    RETURN
+				        SELECTCOLUMNS (
+				            FILTER ( _ocs, [@dias] > 30 ),
+				            "Proyecto", Fact_bitacora_documental[Proyecto],
+				            "Orden", 4,
+				            "Notificación", "OC sin nota de entrada",
+				            "Documento", FORMAT ( Fact_bitacora_documental[N° documento], "0" ),
+				            "Proveedor / descripción", [@prov],
+				            "Id categoria",
+				                VAR _s = [@subseco]
+				                RETURN MAXX ( FILTER ( ALL ( Dim_subseco ), Dim_subseco[Subseco] = _s ), Dim_subseco[Id categoria] ),
+				            "Valor", [@valor],
+				            "Días", [@dias],
+				            "Detalle",
+				                IF (
+				                    ISBLANK ( [@uem] ),
+				                    "Sin recepción · " & [@dias] & " días desde la creación",
+				                    "Recepción parcial · " & [@dias] & " días sin nueva entrada"
+				                )
+				        )
 				VAR _fc =
 				    SELECTCOLUMNS (
 				        FILTER ( _r, Fact_bitacora_documental[Tipo de documento] = "Factura conformada" ),
 				        "Proyecto", Fact_bitacora_documental[Proyecto],
-				        "Orden", 4,
+				        "Orden", 5,
 				        "Notificación", "Factura conformada",
 				        "Documento", FORMAT ( Fact_bitacora_documental[N° documento], "0" ),
 				        "Proveedor / descripción", [@prov],
@@ -235,7 +276,7 @@ table 'Notificaciones gestion'
 				    SELECTCOLUMNS (
 				        FILTER ( _r, Fact_bitacora_documental[Tipo de documento] = "Entrada de mercancía" && [@dias] > 7 ),
 				        "Proyecto", Fact_bitacora_documental[Proyecto],
-				        "Orden", 5,
+				        "Orden", 6,
 				        "Notificación", "Entrada sin factura de proveedor",
 				        "Documento", FORMAT ( Fact_bitacora_documental[N° documento], "0" ),
 				        "Proveedor / descripción", [@prov],
@@ -253,7 +294,7 @@ table 'Notificaciones gestion'
 				                && [@plazo] - [@dias] <= 7
 				        ),
 				        "Proyecto", Fact_bitacora_documental[Proyecto],
-				        "Orden", 6,
+				        "Orden", 7,
 				        "Notificación", "Factura por vencer o vencida",
 				        "Documento", FORMAT ( Fact_bitacora_documental[N° documento], "0" ),
 				        "Proveedor / descripción", [@prov],
@@ -271,13 +312,24 @@ table 'Notificaciones gestion'
 				                    & " · crédito " & [@plazo] & " días"
 				    )
 				VAR _todo =
-				    UNION ( _sinOC, _solPpto, _ocCara, _fc, _em, _fp )
+				    UNION ( _sinOC, _solPpto, _ocCara, _ocSinEM, _fc, _em, _fp )
 				RETURN
 				    ADDCOLUMNS (
 				        _todo,
 				        "Línea REE",
 				            VAR _c = [Id categoria]
-				            RETURN MAXX ( FILTER ( ALL ( Dim_categoria ), Dim_categoria[Id categoria] = _c ), TRIM ( Dim_categoria[Codigo] ) & " " & TRIM ( Dim_categoria[Descripción] ) )
+				            RETURN MAXX ( FILTER ( ALL ( Dim_categoria ), Dim_categoria[Id categoria] = _c ), TRIM ( Dim_categoria[Codigo] ) & " " & TRIM ( Dim_categoria[Descripción] ) ),
+				        "Regla",
+				            SWITCH (
+				                [Orden],
+				                1, "SOLPED con más de 10 días sin orden de compra",
+				                2, "SOLPED cuya línea REE está sin presupuesto o sobrepresupuestada",
+				                3, "Órdenes de compra cuyo valor supera el de su SOLPED",
+				                4, "Órdenes de compra abiertas con más de 30 días sin nota de entrada (desde la creación o la última entrada)",
+				                5, "Todas las facturas conformadas: gasto recibido sin SOLPED ni OC",
+				                6, "Notas de entrada con más de 7 días sin factura de proveedor",
+				                7, "Facturas vencidas o que vencen en 7 días o menos, según su condición de pago"
+				            )
 				    )
 
 	annotation PBI_Id = bb45e3deceba4c2587f7770ae46098ca
