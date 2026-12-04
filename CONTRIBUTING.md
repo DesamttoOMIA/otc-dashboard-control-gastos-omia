@@ -63,6 +63,12 @@ Tipos permitidos: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`,
 El merge a `dev` requiere 1 aprobación, rama actualizada y conversaciones
 resueltas. El merge a `main` requiere el check `solo-owner-promueve` en verde.
 
+En `main` no se exige aprobación del último push: la regla
+`require_last_push_approval` del ruleset está desactivada a propósito. Como
+solo el owner puede promover `dev` → `main` y GitHub no permite autoaprobarse,
+esa regla bloquearía todo release sin alternativa posible. No volver a
+activarla.
+
 ## Labels
 
 - `type/*`: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `perf`, `ci`,
