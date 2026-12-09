@@ -50,25 +50,9 @@ relationship AutoDetected_5b810830-2805-4c2d-b3d7-c82393b1373e
 	fromColumn: Fact_presupuesto_final.'Id proyecto'
 	toColumn: Dim_proyecto.'Id proyecto'
 
-relationship a2c4fc4a-3152-0026-9a8e-93b3706145f3
-	fromColumn: Fact_stg_solped_oc_fc_em_fp_pe.'Código Proyecto SC'
-	toColumn: Dim_proyecto.'Código de proyecto'
-
-relationship 4265a6b8-1994-4d46-c2fb-82d9d887c485
-	fromColumn: Fact_stg_solped_oc_fc_em_fp_pe.'Fecha de creación'
-	toColumn: Calendario.Date
-
 relationship AutoDetected_6c8aa3ea-c02c-4e6e-ba8f-ec089c14c0fe
 	fromColumn: Fact_ordenes_de_compra.'Código de proyecto'
 	toColumn: Dim_proyecto.'Código de proyecto'
-
-relationship AutoDetected_84a3645a-ce7f-454f-b7fd-aa9eed2877e3
-	fromColumn: Fact_stg_solped_oc_fc_em_fp_pe.'Id categoria'
-	toColumn: Dim_categoria.'Id categoria'
-
-relationship a1888e60-06cb-93da-70e4-962def0dd9be
-	fromColumn: Fact_stg_solped_oc_fc_em_fp_pe.'Subceco SC'
-	toColumn: Dim_subseco.Subseco
 
 relationship b55378f5-fe9f-c01e-1c04-7d1c89576b55
 	fromColumn: Fact_bitacora_documental.Subseco
@@ -81,10 +65,6 @@ relationship 0dd2c91f-210f-5a87-c008-2ab868e9f70f
 relationship 3071cb34-64b3-071e-0d43-a002876bac3f
 	fromColumn: Fact_bitacora_documental.'Tipo de documento'
 	toColumn: Dim_etapa.Etapa
-
-relationship AutoDetected_58b16a55-ba7b-4ec7-b6cf-e54039295f4d
-	fromColumn: Fact_stg_solped_oc_fc_em_fp_pe.Reembolsable
-	toColumn: Dim_reembolsable.'Id reembolsable'
 
 relationship AutoDetected_e23bb433-4e2b-42b2-a978-3b42fd20d668
 	fromColumn: Fact_bitacora_documental.Reembolsable
@@ -105,4 +85,24 @@ relationship 430b602d-735c-4e25-3e53-e99b34680b78
 relationship 9e6ebe06-ab1b-789c-b060-cb3a1221fb74
 	fromColumn: 'Notificaciones gestion'.Reembolsable
 	toColumn: Dim_reembolsable.'Id reembolsable'
+
+relationship AutoDetected_89523764-b2cc-4b65-a10a-822146cc760a
+	fromColumn: Fact_factura_proveedor.'Id subseco'
+	toColumn: Dim_subseco.'Id subseco'
+
+relationship AutoDetected_ab11ddff-58d2-4165-b1f1-c52ca054b1d4
+	fromColumn: Fact_factura_proveedor.'Id categoria'
+	toColumn: Dim_categoria.'Id categoria'
+
+relationship 03d3db78-2104-5970-a8a0-d4731c4cc94f
+	fromColumn: Fact_factura_proveedor.'Reembolsable final'
+	toColumn: Dim_reembolsable.'Id reembolsable'
+
+relationship b0658466-e029-e586-6679-a52ebd09866d
+	fromColumn: Fact_factura_proveedor.'Fecha de contabilización'
+	toColumn: Calendario.Date
+
+relationship 7cac2cd6-f268-a614-101f-d8900a103998
+	fromColumn: Fact_factura_proveedor.'Proyecto final'
+	toColumn: Dim_proyecto.'Código de proyecto'
 

@@ -1,0 +1,198 @@
+table Fact_pago_efectuado
+	lineageTag: d0b973ea-61b8-432d-8d66-f57350423297
+
+	column #
+		dataType: int64
+		formatString: 0
+		lineageTag: 3503290a-c5a1-4a22-b450-a1ea3c3bd7db
+		summarizeBy: sum
+		sourceColumn: #
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: string
+		lineageTag: 6bc7147a-5e8b-4724-9e6e-54e95a5553e8
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID interno'
+		dataType: int64
+		formatString: 0
+		lineageTag: 625719fc-9834-40b6-843d-a402ed956d83
+		summarizeBy: sum
+		sourceColumn: ID interno
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'No. documento'
+		dataType: int64
+		formatString: 0
+		lineageTag: ccf9e564-6230-4c43-91fa-88a57a0b81de
+		summarizeBy: sum
+		sourceColumn: No. documento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Serie
+		dataType: int64
+		formatString: 0
+		lineageTag: 3314d9f3-55bf-43f8-9da4-69be0767b49d
+		summarizeBy: sum
+		sourceColumn: Serie
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nombre serie'
+		dataType: string
+		lineageTag: b9590417-7ff5-4fa9-b1fc-95d356d79166
+		summarizeBy: none
+		sourceColumn: Nombre serie
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cancelado
+		dataType: string
+		lineageTag: 3f0e3d47-dd87-4da8-a2e0-e97fb37013ca
+		summarizeBy: none
+		sourceColumn: Cancelado
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fecha de contabilización'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f441d5fa-5b18-4ee3-b079-53c8b66945f0
+		summarizeBy: none
+		sourceColumn: Fecha de contabilización
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Fecha de documento'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 30c61d4a-ef44-40d3-922f-b2d7163977ec
+		summarizeBy: none
+		sourceColumn: Fecha de documento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Fecha de creación'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 41f1af8a-9c8b-465a-9c67-398c1b1dd7c1
+		summarizeBy: none
+		sourceColumn: Fecha de creación
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Código proveedor'
+		dataType: string
+		lineageTag: 5fc40a85-9a8c-42f2-a7fe-dd29a0bc86b3
+		summarizeBy: none
+		sourceColumn: Código proveedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Proveedor
+		dataType: string
+		lineageTag: ae2594e8-e930-4c14-b6f8-9ab56ef05db3
+		summarizeBy: none
+		sourceColumn: Proveedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total pago'
+		dataType: double
+		lineageTag: 77e570cc-e1d9-4e7c-97ae-cbee4aa684af
+		summarizeBy: sum
+		sourceColumn: Total pago
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Creado por'
+		dataType: string
+		lineageTag: cebd152d-9c7b-4753-ba21-7772cf3ea2a7
+		summarizeBy: none
+		sourceColumn: Creado por
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo documento pagado'
+		dataType: int64
+		formatString: 0
+		lineageTag: d5240e0d-7cb1-4d29-b7d7-5b1deca9f12e
+		summarizeBy: sum
+		sourceColumn: Tipo documento pagado
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Factura ID interno'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8910b7a6-8958-4a48-ad49-793067e85044
+		summarizeBy: sum
+		sourceColumn: Factura ID interno
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Factura No. documento'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1a5f0c6d-2cfc-459c-9474-2f8238342f9b
+		summarizeBy: sum
+		sourceColumn: Factura No. documento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Factura total'
+		dataType: double
+		lineageTag: 4f922d62-cfda-4da5-8965-3017e221f203
+		summarizeBy: sum
+		sourceColumn: Factura total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Aplicado
+		dataType: double
+		lineageTag: 765068a0-bd5c-468d-bff1-03b2fe2fb213
+		summarizeBy: sum
+		sourceColumn: Aplicado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Fact_pago_efectuado = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(Web.Contents("https://omiacolombia.sharepoint.com/sites/sgdingenieriamantenimiento/Documentos%20compartidos/2.Documentos%20Compartidos/Proyecto%20control%20de%20gastos/M.6%20PE.txt"), [Delimiter="	", Columns=20, Encoding=1200, QuoteStyle=QuoteStyle.None]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    // Se quitan las columnas vacías que SAP agrega al final
+				    SinVacias = Table.SelectColumns(Encabezados, List.FirstN(Table.ColumnNames(Encabezados), 19)),
+				    Tipos = Table.TransformColumnTypes(SinVacias, {
+				        {"#", Int64.Type}, {"Tipo", type text}, {"ID interno", Int64.Type}, {"No. documento", Int64.Type},
+				        {"Serie", Int64.Type}, {"Nombre serie", type text}, {"Cancelado", type text},
+				        {"Fecha de contabilización", type date}, {"Fecha de documento", type date}, {"Fecha de creación", type date},
+				        {"Código proveedor", type text}, {"Proveedor", type text}, {"Total pago", type number}, {"Creado por", type text},
+				        {"Tipo documento pagado", Int64.Type}, {"Factura ID interno", Int64.Type}, {"Factura No. documento", Int64.Type},
+				        {"Factura total", type number}, {"Aplicado", type number}
+				    }, "es-CO")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

@@ -128,11 +128,9 @@ table _Medidas
 
 	measure 'FP pendiente por pagar' =
 			
-			CALCULATE (
-			    SUM ( 'Fact_stg_solped_oc_fc_em_fp_pe'[Total líneas_19] ),
-			    NOT ISBLANK ( 'Fact_stg_solped_oc_fc_em_fp_pe'[No.Factura SAP] ),
-			    ISBLANK ( 'Fact_stg_solped_oc_fc_em_fp_pe'[No. Pago SAP] )
-			)
+			VAR _v = SUM ( Fact_factura_proveedor[Valor pendiente] )
+			RETURN
+			    IF ( _v = 0, BLANK (), _v )
 		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		displayFolder: Vista general
 		lineageTag: 67cb2ad0-3c24-47ac-92de-44cca1ac0036
@@ -141,10 +139,9 @@ table _Medidas
 
 	measure 'Pago efectuado' =
 			
-			CALCULATE (
-			    SUM ( 'Fact_stg_solped_oc_fc_em_fp_pe'[Total líneas_19] ),
-			    NOT ISBLANK ( 'Fact_stg_solped_oc_fc_em_fp_pe'[No. Pago SAP] )
-			)
+			VAR _v = SUM ( Fact_factura_proveedor[Valor pagado] )
+			RETURN
+			    IF ( _v = 0, BLANK (), _v )
 		formatString: \$\ #,0;-\$\ #,0;\$\ #,0
 		displayFolder: Vista general
 		lineageTag: 065323f5-3aa3-4986-8118-1c352b0b9025
@@ -255,7 +252,8 @@ table _Medidas
 			                MID ( _tPago, [Value], 1 ) IN { "0", "1", "2", "3", "4", "5", "6", "7", "8", "9" } ),
 			            MID ( _tPago, [Value], 1 ), "", [Value], ASC ) )
 			VAR _plazo = IF ( _dPago = "", BLANK (), VALUE ( _dPago ) )
-			VAR _vFac  = IF ( NOT ISBLANK ( _plazo ) && NOT ISBLANK ( _fFac ), _fFac + _plazo )   // vencimiento de la factura
+			VAR _vSAP  = SELECTEDVALUE ( Fact_bitacora_documental[Fecha de vencimiento] )   // vencimiento registrado en SAP (M.5 FP)
+			VAR _vFac  = IF ( NOT ISBLANK ( _vSAP ), _vSAP, IF ( NOT ISBLANK ( _plazo ) && NOT ISBLANK ( _fFac ), _fFac + _plazo ) )   // vencimiento de la factura
 			VAR _colVenc =
 			    IF ( ISBLANK ( _vFac ), "#333",
 			        IF ( _hoy > _vFac, "#C62828",

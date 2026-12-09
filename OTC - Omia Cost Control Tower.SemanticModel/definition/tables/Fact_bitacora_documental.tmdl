@@ -324,11 +324,22 @@ table Fact_bitacora_documental
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	column 'Fecha de vencimiento'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5f2fbb04-479f-41a4-8403-d3115a46157e
+		summarizeBy: none
+		sourceColumn: Fecha de vencimiento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
 	partition Fact_bitacora_documental = m
 		mode: import
 		source =
 				let
-				    Origen = Table.Combine({stg_solicitud_de_pedido, stg_orden_de_compra, stg_entrada_de_mercancia_factura_conformada, stg_solped_oc_fc_em_fp_pe}),
+				    Origen = Table.Combine({stg_solicitud_de_pedido, stg_orden_de_compra, stg_entrada_de_mercancia_factura_conformada, stg_factura_proveedor}),
 				    #"Filas filtradas" = Table.SelectRows(Origen, each true),
 				    #"Índice agregado" = Table.AddIndexColumn(#"Filas filtradas", "#", 1, 1, Int64.Type),
 				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Índice agregado",{{"Cantidad pendiente", "Cantidad"}, {"Valor", "Valor total"}}),

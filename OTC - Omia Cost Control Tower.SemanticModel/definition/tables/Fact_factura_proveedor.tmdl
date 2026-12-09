@@ -1,0 +1,628 @@
+table Fact_factura_proveedor
+	lineageTag: 0d6ec3de-3bff-4e3b-ad2c-f06cd4d7daf8
+
+	column #
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b6a5e60-139f-4efa-94d7-d7b76610b961
+		summarizeBy: sum
+		sourceColumn: #
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: string
+		lineageTag: 9bf66aa8-bfad-4044-adc6-ed0553929e48
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID interno'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0089d81f-1691-4d82-836a-c6419204ac4d
+		summarizeBy: sum
+		sourceColumn: ID interno
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'No. documento'
+		dataType: int64
+		formatString: 0
+		lineageTag: 14db3c83-b982-49ec-8f14-62dd5bbc41e9
+		summarizeBy: sum
+		sourceColumn: No. documento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Serie
+		dataType: int64
+		formatString: 0
+		lineageTag: 565515fe-5131-4ca5-9f77-8b6f4a1ebe4d
+		summarizeBy: sum
+		sourceColumn: Serie
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nombre serie'
+		dataType: string
+		lineageTag: 1ae8e8bc-4558-46e0-9d26-4ba0b19846d2
+		summarizeBy: none
+		sourceColumn: Nombre serie
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cancelado
+		dataType: string
+		lineageTag: 90807774-3505-4f54-b430-74e1d8da0b16
+		summarizeBy: none
+		sourceColumn: Cancelado
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status del documento'
+		dataType: string
+		lineageTag: 241feb97-1cfa-4986-b73e-b19ed1835d01
+		summarizeBy: none
+		sourceColumn: Status del documento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fecha de contabilización'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 945abda1-1fa6-48d8-8cf7-2152820f8e8c
+		summarizeBy: none
+		sourceColumn: Fecha de contabilización
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Fecha de documento'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 13898dac-2e8a-4c9e-8643-424ffe2f0527
+		summarizeBy: none
+		sourceColumn: Fecha de documento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Fecha de vencimiento'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 42c40a63-50d0-4843-a5ff-5fe7bf413c7c
+		summarizeBy: none
+		sourceColumn: Fecha de vencimiento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Fecha de creación'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 35e80fc6-0309-4b09-bef8-c2d5b3a9d12b
+		summarizeBy: none
+		sourceColumn: Fecha de creación
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Código proveedor'
+		dataType: string
+		lineageTag: aa9040c2-efce-4162-9fba-6d62493fb2fa
+		summarizeBy: none
+		sourceColumn: Código proveedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Proveedor
+		dataType: string
+		lineageTag: 79436356-2a49-46ca-ad18-4686928559e6
+		summarizeBy: none
+		sourceColumn: Proveedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Referencia proveedor'
+		dataType: string
+		lineageTag: b627a14c-c5f8-481d-b3b4-3c6fda409e5d
+		summarizeBy: none
+		sourceColumn: Referencia proveedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Condición de pago'
+		dataType: string
+		lineageTag: df4a9be8-9560-46b9-8fb1-fe77899c5274
+		summarizeBy: none
+		sourceColumn: Condición de pago
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reembolsable
+		dataType: int64
+		formatString: 0
+		lineageTag: 032768c4-08df-42e7-8ded-731f4e80c511
+		summarizeBy: sum
+		sourceColumn: Reembolsable
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Creado por'
+		dataType: string
+		lineageTag: c49f3bcf-61e4-4c55-9e1e-35a7344e0776
+		summarizeBy: none
+		sourceColumn: Creado por
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comentarios
+		dataType: string
+		lineageTag: 100ce812-7db4-4e34-8608-81855a3f034d
+		summarizeBy: none
+		sourceColumn: Comentarios
+
+		annotation SummarizationSetBy = Automatic
+
+	column Moneda
+		dataType: string
+		lineageTag: 86eab396-1013-467e-9c21-935dc14dbc12
+		summarizeBy: none
+		sourceColumn: Moneda
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de cambio'
+		dataType: double
+		lineageTag: 73ef251b-ef31-4379-beeb-2ade5963bd94
+		summarizeBy: sum
+		sourceColumn: Tipo de cambio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Total documento'
+		dataType: double
+		lineageTag: 2e41e240-42b3-4cad-9b2f-eb15f30753b0
+		summarizeBy: sum
+		sourceColumn: Total documento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Impuesto documento'
+		dataType: double
+		lineageTag: 4025b298-9a11-4d64-ba58-f676f1588ffe
+		summarizeBy: sum
+		sourceColumn: Impuesto documento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Pagado a la fecha'
+		dataType: double
+		lineageTag: 6eb3061c-7393-4353-9839-fcfecc57b4fb
+		summarizeBy: sum
+		sourceColumn: Pagado a la fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Línea
+		dataType: double
+		lineageTag: d214a973-83cb-4c08-9bb2-c8fc71ea03ef
+		summarizeBy: sum
+		sourceColumn: Línea
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Destino
+		dataType: int64
+		formatString: 0
+		lineageTag: 129495cf-3e9c-4033-b7dd-4dc93362c142
+		summarizeBy: sum
+		sourceColumn: Destino
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código artículo'
+		dataType: string
+		lineageTag: 77b1b10e-f11d-48a2-b59c-74989c7b3890
+		summarizeBy: none
+		sourceColumn: Código artículo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Descripción
+		dataType: string
+		lineageTag: b34b7213-63db-4a01-81a6-c1bebb8671c2
+		summarizeBy: none
+		sourceColumn: Descripción
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cantidad
+		dataType: double
+		lineageTag: 1a35d494-a398-4c55-bbd0-ac8b700cd5b1
+		summarizeBy: sum
+		sourceColumn: Cantidad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Unidad
+		dataType: string
+		lineageTag: d4ad81dc-9cfa-49d7-a375-fcaf7fbeb4a7
+		summarizeBy: none
+		sourceColumn: Unidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Precio
+		dataType: double
+		lineageTag: e8e1214d-aa84-477a-9a86-3896ac1b4772
+		summarizeBy: sum
+		sourceColumn: Precio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Moneda precio'
+		dataType: string
+		lineageTag: a3e31cd9-287e-44a2-b890-c6051e802bea
+		summarizeBy: none
+		sourceColumn: Moneda precio
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total línea'
+		dataType: double
+		lineageTag: 0663af10-6a64-4b6d-90af-f30bc7922e45
+		summarizeBy: sum
+		sourceColumn: Total línea
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Proyecto
+		dataType: string
+		lineageTag: c8606044-628a-4ef9-b571-5d1b2a86b8e9
+		summarizeBy: none
+		sourceColumn: Proyecto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Norma de reparto'
+		dataType: string
+		lineageTag: 8a1d27ab-3acb-45ec-a4af-c58eabd02d65
+		summarizeBy: none
+		sourceColumn: Norma de reparto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Centro de costo 2'
+		dataType: string
+		lineageTag: 84279532-a438-49f6-b226-af1ef0a4b5bb
+		summarizeBy: none
+		sourceColumn: Centro de costo 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subceco
+		dataType: string
+		lineageTag: 1a5e747f-2aeb-4cbf-9512-1bf300b3e6fe
+		summarizeBy: none
+		sourceColumn: Subceco
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Subceco final'
+		dataType: string
+		lineageTag: f1e097ff-488f-4f3f-9c58-9032168906c6
+		summarizeBy: none
+		sourceColumn: Subceco final
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Base tipo'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9999ca7e-d3a1-4fac-b1f8-7fabcb803254
+		summarizeBy: sum
+		sourceColumn: Base tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Base ID interno'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f75b57a-bf27-423b-bb30-25904a576930
+		summarizeBy: sum
+		sourceColumn: Base ID interno
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Base línea'
+		dataType: string
+		lineageTag: e1b8a04e-4fb5-4e15-a932-9691b01d18a3
+		summarizeBy: none
+		sourceColumn: Base línea
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Base No. documento'
+		dataType: int64
+		formatString: 0
+		lineageTag: 501a106e-4ba1-497e-94a1-b524d91bcd8b
+		summarizeBy: sum
+		sourceColumn: Base No. documento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Todas sin base'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 26b10a97-5d8d-46d1-8f1e-dba5e1ca6dc6
+		summarizeBy: none
+		sourceColumn: Todas sin base
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Proyecto final'
+		dataType: string
+		lineageTag: 40bf4fe5-afc3-460c-bd68-4728b644aac2
+		summarizeBy: none
+		sourceColumn: Proyecto final
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reembolsable final'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9be946a5-c659-4ad3-ab77-52407d881da4
+		summarizeBy: none
+		sourceColumn: Reembolsable final
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vía
+		dataType: string
+		lineageTag: 35b56ca8-3c74-4d1b-962e-7d962f9731a2
+		summarizeBy: none
+		sourceColumn: Vía
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NC total'
+		dataType: double
+		lineageTag: 038962e5-2e23-46e2-b186-b30e7d5a3374
+		summarizeBy: sum
+		sourceColumn: NC total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Proporción saldada'
+		dataType: double
+		lineageTag: 86fbbb46-4412-40ee-a586-583280d175d0
+		summarizeBy: sum
+		sourceColumn: Proporción saldada
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Valor pagado'
+		dataType: double
+		lineageTag: 568e7764-746b-464a-8916-11733c21da7d
+		summarizeBy: sum
+		sourceColumn: Valor pagado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Valor pendiente'
+		dataType: double
+		lineageTag: 8e7b1cde-53e4-4ebb-bada-a465e364c0f9
+		summarizeBy: sum
+		sourceColumn: Valor pendiente
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Fecha último pago'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 73e6957b-fd41-4b52-8a2c-1ac0dadd0c90
+		summarizeBy: none
+		sourceColumn: Fecha último pago
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'No. último pago'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9649992f-64e0-427c-acbf-f4b66efa1da6
+		summarizeBy: sum
+		sourceColumn: No. último pago
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pagado en M.6'
+		dataType: double
+		lineageTag: 5b281d92-27e8-4f6b-9e6b-a673dff13e3e
+		summarizeBy: sum
+		sourceColumn: Pagado en M.6
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Estado de pago'
+		dataType: string
+		lineageTag: 768f0fbf-444d-4df3-96eb-7d61bdc550ea
+		summarizeBy: none
+		sourceColumn: Estado de pago
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Id subseco'
+		dataType: int64
+		formatString: 0
+		lineageTag: 078a7d16-d53f-4a2f-abab-0488d3ce04b2
+		summarizeBy: none
+		sourceColumn: Id subseco
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Id categoria'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9528b519-70fc-4647-999f-b5f79a210fed
+		summarizeBy: none
+		sourceColumn: Id categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_factura_proveedor = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(Web.Contents("https://omiacolombia.sharepoint.com/sites/sgdingenieriamantenimiento/Documentos%20compartidos/2.Documentos%20Compartidos/Proyecto%20control%20de%20gastos/M.5%20FP.txt"), [Delimiter="	", Columns=42, Encoding=1200, QuoteStyle=QuoteStyle.None]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    SinVacias = Table.SelectColumns(Encabezados, List.FirstN(Table.ColumnNames(Encabezados), 41)),
+				    Tipos = Table.TransformColumnTypes(SinVacias, {
+				        {"#", Int64.Type}, {"Tipo", type text}, {"ID interno", Int64.Type}, {"No. documento", Int64.Type},
+				        {"Serie", Int64.Type}, {"Nombre serie", type text}, {"Cancelado", type text}, {"Status del documento", type text},
+				        {"Fecha de contabilización", type date}, {"Fecha de documento", type date},
+				        {"Fecha de vencimiento", type date}, {"Fecha de creación", type date},
+				        {"Código proveedor", type text}, {"Proveedor", type text}, {"Referencia proveedor", type text},
+				        {"Condición de pago", type text}, {"Reembolsable", Int64.Type}, {"Creado por", type text}, {"Comentarios", type text},
+				        {"Moneda", type text}, {"Tipo de cambio", type number}, {"Total documento", type number},
+				        {"Impuesto documento", type number}, {"Pagado a la fecha", type number},
+				        {"Línea", Int64.Type}, {"Destino", Int64.Type}, {"Código artículo", type text}, {"Descripción", type text},
+				        {"Cantidad", type number}, {"Unidad", type text}, {"Precio", type number}, {"Moneda precio", type text},
+				        {"Total línea", type number}, {"Proyecto", type text}, {"Norma de reparto", type text},
+				        {"Centro de costo 2", type text}, {"Subceco", type text},
+				        {"Base tipo", Int64.Type}, {"Base ID interno", Int64.Type}, {"Base línea", Int64.Type}, {"Base No. documento", Int64.Type}
+				    }, "es-CO"),
+				    LineaCero = Table.ReplaceValue(Tipos, null, 0, Replacer.ReplaceValue, {"Línea"}),
+				    BaseLineaCero = Table.ReplaceValue(LineaCero, each [Base línea],
+				        each if [Base línea] = null and [Base tipo] <> -1 then 0 else [Base línea],
+				        Replacer.ReplaceValue, {"Base línea"}),
+				
+				    // ===== A. Proyecto y reembolsable de la EM base =====
+				    EM = Table.Distinct(Table.SelectColumns(Fact_entrada_de_mercancia_factura_conformada, {"Número interno", "Proyecto", "Reembolsable", "Código del cálculo del costo 3"}), {"Número interno"}),
+				    ConClaveEM = Table.AddColumn(BaseLineaCero, "Clave EM", each if [Base tipo] = 20 then Text.From([Base ID interno]) else null, type text),
+				    CruceEM = Table.NestedJoin(ConClaveEM, {"Clave EM"}, EM, {"Número interno"}, "EM", JoinKind.LeftOuter),
+				    ConEM = Table.ExpandTableColumn(CruceEM, "EM", {"Proyecto", "Reembolsable", "Código del cálculo del costo 3"}, {"Proyecto EM", "Reembolsable EM", "Subceco EM"}),
+				    ProyectoLinea = Table.AddColumn(ConEM, "Proyecto línea", each if [Proyecto] = null or [Proyecto] = "" then [Proyecto EM] else [Proyecto], type text),
+				
+				    // ===== B. Datos del documento completo (para líneas sin base, como las C001) =====
+				    PorDocumento = Table.Group(ProyectoLinea, {"Tipo", "ID interno"}, {
+				        {"Proyecto documento", each List.First(List.RemoveNulls([Proyecto línea])), type text},
+				        {"Reembolsable EM documento", each List.First(List.RemoveNulls([Reembolsable EM])), Int64.Type},
+				        {"Todas sin base", each List.AllTrue(List.Transform([Base tipo], each _ = -1)), type logical}}),
+				    CruceDoc = Table.NestedJoin(ProyectoLinea, {"Tipo", "ID interno"}, PorDocumento, {"Tipo", "ID interno"}, "Doc", JoinKind.LeftOuter),
+				    ConDoc = Table.ExpandTableColumn(CruceDoc, "Doc", {"Proyecto documento", "Reembolsable EM documento", "Todas sin base"}),
+				
+				    // ===== C. Proyecto, reembolsable y vía finales =====
+				    ConProyecto = Table.AddColumn(ConDoc, "Proyecto final",
+				        each if [Proyecto línea] <> null and [Proyecto línea] <> "" then [Proyecto línea] else [Proyecto documento], type text),
+				    ConReembolsable = Table.AddColumn(ConProyecto, "Reembolsable final", each
+				        if [Reembolsable] <> null then [Reembolsable]
+				        else if [Reembolsable EM] <> null then [Reembolsable EM]
+				        else if [Reembolsable EM documento] <> null then [Reembolsable EM documento]
+				        else 2, Int64.Type),
+				    ConVia = Table.AddColumn(ConReembolsable, "Vía", each
+				        if Text.StartsWith([Nombre serie] ?? "", "DS") and [Todas sin base]
+				           and Text.Contains(Text.Upper([Referencia proveedor] ?? ""), "LEG GASTOS") then "Legalización"
+				        else if [Todas sin base] then "Factura directa"
+				        else "Normal", type text),
+				    // Las legalizaciones se excluyen por ahora: se tratarán con viáticos
+				    SinLegalizaciones = Table.SelectRows(ConVia, each [Vía] <> "Legalización"),
+				    // Facturas directas: se incluyen o no según el parámetro "Incluir facturas directas"
+				    SinDirectas = if #"Incluir facturas directas" then SinLegalizaciones
+				        else Table.SelectRows(SinLegalizaciones, each [Vía] <> "Factura directa"),
+				
+				    // ===== D. Notas crédito por factura (factura neta) =====
+				    NCDocs = Table.Distinct(Table.SelectColumns(
+				        Table.SelectRows(SinDirectas, each [Tipo] = "NC" and [Base tipo] = 18),
+				        {"ID interno", "Base ID interno", "Total documento"})),
+				    NCporFactura = Table.Group(NCDocs, {"Base ID interno"}, {{"NC total", each List.Sum([Total documento]), type number}}),
+				    CruceNC = Table.NestedJoin(SinDirectas, {"ID interno"}, NCporFactura, {"Base ID interno"}, "NC", JoinKind.LeftOuter),
+				    ConNC = Table.ExpandTableColumn(CruceNC, "NC", {"NC total"}),
+				
+				    // ===== E. Proporción saldada =====
+				    ConPropPropia = Table.AddColumn(ConNC, "Proporción propia", each
+				        let nc = if [Tipo] = "FP" then ([NC total] ?? 0) else 0,
+				            total = [Total documento] + nc,
+				            pagado = [Pagado a la fecha] + nc
+				        in  if [Tipo] = "NC" then (if [Total documento] = 0 then 0 else Number.Abs([Pagado a la fecha] / [Total documento]))
+				            else if total <= 0 then 1
+				            else List.Max({0, List.Min({1, pagado / total})}), type number),
+				    PropFacturas = Table.Distinct(Table.SelectColumns(Table.SelectRows(ConPropPropia, each [Tipo] = "FP"), {"ID interno", "Proporción propia"}), {"ID interno"}),
+				    CrucePropBase = Table.NestedJoin(ConPropPropia, {"Base ID interno"}, PropFacturas, {"ID interno"}, "PB", JoinKind.LeftOuter),
+				    ConPropBase = Table.ExpandTableColumn(CrucePropBase, "PB", {"Proporción propia"}, {"Proporción factura base"}),
+				    // La nota crédito sigue la proporción de la factura que afecta
+				    ConProporcion = Table.AddColumn(ConPropBase, "Proporción saldada", each
+				        if [Tipo] = "NC" and [Base tipo] = 18 and [Proporción factura base] <> null then [Proporción factura base]
+				        else [Proporción propia], type number),
+				
+				    // ===== F. Valores por etapa =====
+				    ConPagado = Table.AddColumn(ConProporcion, "Valor pagado", each [Total línea] * [Proporción saldada], type number),
+				    ConPendiente = Table.AddColumn(ConPagado, "Valor pendiente", each [Total línea] - [Valor pagado], type number),
+				
+				    // ===== G. Último pago (M.6) =====
+				    UltimoPago = Table.Group(Fact_pago_efectuado, {"Factura ID interno"}, {
+				        {"Fecha último pago", each List.Max([Fecha de contabilización]), type date},
+				        {"No. último pago", each Table.Max(_, "Fecha de contabilización")[No. documento], Int64.Type},
+				        {"Pagado en M.6", each List.Sum([Aplicado]), type number}}),
+				    CrucePago = Table.NestedJoin(ConPendiente, {"ID interno"}, UltimoPago, {"Factura ID interno"}, "Pago", JoinKind.LeftOuter),
+				    ConPago = Table.ExpandTableColumn(CrucePago, "Pago", {"Fecha último pago", "No. último pago", "Pagado en M.6"}),
+				    // Los pagos solo aplican a facturas (el ID interno de una NC puede coincidir con el de una factura)
+				    PagoSoloFP = Table.FromRecords(Table.TransformRows(ConPago, each
+				        if [Tipo] = "NC" then _ & [#"Fecha último pago" = null, #"No. último pago" = null, #"Pagado en M.6" = null] else _),
+				        Value.Type(ConPago)),
+				    ConEstadoPago = Table.AddColumn(PagoSoloFP, "Estado de pago", each
+				        if [Tipo] <> "FP" then null
+				        else if [Proporción saldada] = 0 then "Pendiente"
+				        else if [No. último pago] = null then "Saldada sin pago"
+				        else if [Proporción saldada] < 1 then "Pago parcial"
+				        else "Pagada", type text),
+				
+				    // ===== H. Subceco final: el de la factura; si no lo trae, el de su EM base =====
+				    ConSubcecoFinal = Table.AddColumn(ConEstadoPago, "Subceco final", each
+				        if [Subceco] <> null and [Subceco] <> "" then [Subceco] else [Subceco EM], type text),
+				    // Subceco final → Id subseco e Id categoria (como las otras tablas de hechos)
+				    CruceSub = Table.NestedJoin(ConSubcecoFinal, {"Subceco final"}, Dim_subseco, {"Subseco"}, "Dim_subseco", JoinKind.LeftOuter),
+				    ConSub = Table.ExpandTableColumn(CruceSub, "Dim_subseco", {"Id subseco", "Id categoria"}),
+				
+				    // ===== I. Se quitan las columnas auxiliares =====
+				    Final = Table.RemoveColumns(ConSub, {"Clave EM", "Proyecto EM", "Reembolsable EM", "Subceco EM", "Proyecto línea",
+				        "Proyecto documento", "Reembolsable EM documento", "Proporción propia", "Proporción factura base"})
+				in
+				    Final
+
+	annotation PBI_ResultType = Table
+
