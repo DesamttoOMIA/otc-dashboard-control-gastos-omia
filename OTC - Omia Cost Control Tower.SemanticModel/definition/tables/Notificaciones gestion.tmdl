@@ -127,7 +127,8 @@ table 'Notificaciones gestion'
 				        "@prov", CALCULATE ( MAX ( Fact_bitacora_documental[Proveedor] ) ),
 				        "@coment", CALCULATE ( MAX ( Fact_bitacora_documental[Comentarios] ) ),
 				        "@cond", CALCULATE ( MAX ( Fact_bitacora_documental[Condiciones de pago] ) ),
-				        "@fecha", CALCULATE ( MIN ( Fact_bitacora_documental[Fecha documento] ) )
+				        "@fecha", CALCULATE ( MIN ( Fact_bitacora_documental[Fecha documento] ) ),
+				        "@venc", CALCULATE ( MAX ( Fact_bitacora_documental[Fecha de vencimiento] ) )
 				    )
 				VAR _cat =
 				    ADDCOLUMNS (
@@ -290,8 +291,8 @@ table 'Notificaciones gestion'
 				        FILTER (
 				            _r,
 				            Fact_bitacora_documental[Tipo de documento] = "Factura de proveedor"
-				                && NOT ISBLANK ( [@plazo] )
-				                && [@plazo] - [@dias] <= 7
+				                && NOT ISBLANK ( [@venc] )
+				                && INT ( [@venc] - TODAY () ) <= 7
 				        ),
 				        "Proyecto", Fact_bitacora_documental[Proyecto],
 				        "Orden", 7,
@@ -302,14 +303,14 @@ table 'Notificaciones gestion'
 				        "Valor", [@valor],
 				        "Días", [@dias],
 				        "Detalle",
-				            VAR _rest = [@plazo] - [@dias]
+				            VAR _rest = INT ( [@venc] - TODAY () )
 				            RETURN
 				                IF (
 				                    _rest < 0,
 				                    "Vencida hace " & ( - _rest ) & " días",
-				                    "Por vencer · vence el " & FORMAT ( [@fecha] + [@plazo], "dd/mm" )
+				                    "Por vencer · vence el " & FORMAT ( [@venc], "dd/mm" )
 				                )
-				                    & " · crédito " & [@plazo] & " días"
+				                    & IF ( NOT ISBLANK ( [@cond] ), " · " & LOWER ( [@cond] ) )
 				    )
 				VAR _todo =
 				    UNION ( _sinOC, _solPpto, _ocCara, _ocSinEM, _fc, _em, _fp )
@@ -328,7 +329,7 @@ table 'Notificaciones gestion'
 				                4, "Órdenes de compra abiertas con más de 30 días sin nota de entrada (desde la creación o la última entrada)",
 				                5, "Todas las facturas conformadas: gasto recibido sin SOLPED ni OC",
 				                6, "Notas de entrada con más de 7 días sin factura de proveedor",
-				                7, "Facturas vencidas o que vencen en 7 días o menos, según su condición de pago"
+				                7, "Facturas vencidas o que vencen en 7 días o menos, según su fecha de vencimiento en SAP"
 				            )
 				    )
 

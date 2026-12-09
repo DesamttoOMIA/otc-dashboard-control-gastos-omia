@@ -403,83 +403,6 @@ expression 'Errores en Fact_ordenes_de_compra (3)' =
 
 	annotation PBI_ResultType = Table
 
-expression stg_solped_oc_fc_em_fp_pe =
-		let
-		    Origen = Fact_stg_solped_oc_fc_em_fp_pe,
-		
-		    // Solo líneas que ya tienen factura de proveedor
-		    ConFactura = Table.SelectRows(Origen, each
-		        [#"No.Factura SAP"] <> null and [#"No.Factura SAP"] <> ""),
-		
-		    // Marca si la factura ya fue pagada
-		    ConMarca = Table.AddColumn(ConFactura, "EsPagada",
-		        each [#"No. Pago SAP"] <> null and [#"No. Pago SAP"] <> "", type logical),
-		
-		    ConTipo = Table.AddColumn(ConMarca, "Tipo de documento",
-		        each if [EsPagada] then "Pago efectuado" else "Factura de proveedor", type text),
-		    ConEstado = Table.AddColumn(ConTipo, "Estado",
-		        each if [EsPagada] then "Desembolsado" else "Pendiente por pagar", type text),
-		    ConOrden = Table.AddColumn(ConEstado, "Orden etapa",
-		        each if [EsPagada] then 6 else 5, Int64.Type),
-		
-		    // Documento y fecha según la etapa
-		    ConDoc = Table.AddColumn(ConOrden, "N° documento",
-		        each if [EsPagada] then [#"No. Pago SAP"] else [#"No.Factura SAP"]),
-		    ConFecha = Table.AddColumn(ConDoc, "Fecha documento",
-		        each if [EsPagada] then [#"Fecha de contabilización"] else [#"Fecha de creación_20"]),
-		    ConDias = Table.AddColumn(ConFecha, "Días en la etapa",
-		        each Duration.Days(Date.From(DateTime.LocalNow()) - Date.From([Fecha documento])), Int64.Type),
-		    ConResp = Table.AddColumn(ConDias, "Responsable", each null, type text),
-		
-		    // Issues 3.6 / 3.7: nota de entrada y fecha de la factura (también para las filas de pago)
-		    ConFechaFac = Table.AddColumn(ConResp, "Fecha factura", each [#"Fecha de creación_20"]),
-		
-		    Seleccion = Table.SelectColumns(ConFechaFac, {
-		        "Tipo de documento", "Estado", "Orden etapa",
-		        "N° documento", "No. Solped", "No. Orden de Compra", "No.Factura SAP",
-		        "Fecha documento", "Días en la etapa",
-		        "Nombre de cliente/proveedor", "Número de artículo_14", "Descripción artículo/serv._15",
-		        "Cantidad_16", "Unidad_17", "Total líneas_19",
-		        "Responsable",
-		        "Subceco SC", "Código Proyecto SC",
-		        "Código de condiciones de pago",
-		        "No. Entrada de Mercancía", "Fecha factura"
-		    }),
-		
-		    Renombradas = Table.RenameColumns(Seleccion, {
-		        {"No. Solped", "SOLPED origen"},
-		        {"No. Orden de Compra", "OC asociada"},
-		        {"No.Factura SAP", "Factura asociada"},
-		        {"Nombre de cliente/proveedor", "Proveedor"},
-		        {"Número de artículo_14", "Artículo"},
-		        {"Descripción artículo/serv._15", "Descripción"},
-		        {"Cantidad_16", "Cantidad pendiente"},
-		        {"Unidad_17", "Unidad"},
-		        {"Total líneas_19", "Valor"},
-		        {"Subceco SC", "Subseco"},
-		        {"Código Proyecto SC", "Proyecto"},
-		        {"Código de condiciones de pago", "Condiciones de pago"},
-		        {"No. Entrada de Mercancía", "Nota de entrada"}
-		    }),
-		
-		    Tipos = Table.TransformColumnTypes(Renombradas, {
-		        {"N° documento", Int64.Type}, {"SOLPED origen", Int64.Type},
-		        {"OC asociada", Int64.Type}, {"Factura asociada", Int64.Type},
-		        {"Fecha documento", type date},
-		        {"Proveedor", type text}, {"Artículo", type text}, {"Descripción", type text}, {"Unidad", type text},
-		        {"Cantidad pendiente", type number}, {"Valor", type number},
-		        {"Subseco", Int64.Type}, {"Proyecto", type text},
-		        {"Condiciones de pago", type text},
-		        {"Nota de entrada", Int64.Type}, {"Fecha factura", type date}
-		    })
-		in
-		    Tipos
-	lineageTag: 1a1c924f-8677-4f1b-8fba-a27a802d280f
-
-	annotation PBI_NavigationStepName = Navegación
-
-	annotation PBI_ResultType = Table
-
 expression 'Errores en Fact_ordenes_de_compra (4)' =
 		let
 		Origen = Fact_ordenes_de_compra,
@@ -522,3 +445,67 @@ expression 'Errores en Fact_ordenes_de_compra (5)' =
 
 	annotation PBI_ResultType = Table
 
+expression stg_factura_proveedor =
+		let
+		    Origen = Fact_factura_proveedor,
+		
+		    // OC, SOLPED y nota de entrada desde la EM base
+		    EM = Table.Distinct(Table.SelectColumns(Fact_entrada_de_mercancia_factura_conformada,
+		        {"Número interno", "Entrada mercancías", "Orden de Compra", "Solicitud de compra"}), {"Número interno"}),
+		    ConClave = Table.AddColumn(Origen, "Clave EM", each if [Base tipo] = 20 then Text.From([Base ID interno]) else null, type text),
+		    CruceEM = Table.NestedJoin(ConClave, {"Clave EM"}, EM, {"Número interno"}, "EM", JoinKind.LeftOuter),
+		    ConEM = Table.ExpandTableColumn(CruceEM, "EM", {"Entrada mercancías", "Orden de Compra", "Solicitud de compra"}, {"EM base", "OC base", "SOLPED base"}),
+		
+		    // Las líneas sin base (C001) toman la EM, OC y SOLPED de las demás líneas de su factura
+		    PorFactura = Table.Group(ConEM, {"Tipo", "ID interno"}, {
+		        {"EM doc", each List.First(List.RemoveNulls([EM base])), Int64.Type},
+		        {"OC doc", each List.First(List.RemoveNulls([OC base])), type text},
+		        {"SOLPED doc", each List.First(List.RemoveNulls([SOLPED base])), type text}}),
+		    CruceDoc = Table.NestedJoin(ConEM, {"Tipo", "ID interno"}, PorFactura, {"Tipo", "ID interno"}, "D", JoinKind.LeftOuter),
+		    ConDoc = Table.ExpandTableColumn(CruceDoc, "D", {"EM doc", "OC doc", "SOLPED doc"}),
+		    ConNota = Table.AddColumn(ConDoc, "Nota de entrada", each [EM base] ?? [EM doc], Int64.Type),
+		    ConOC = Table.AddColumn(ConNota, "OC asociada", each try Number.From([OC base] ?? [OC doc]) otherwise null, Int64.Type),
+		    ConSOL = Table.AddColumn(ConOC, "SOLPED origen", each try Number.From([SOLPED base] ?? [SOLPED doc]) otherwise null, Int64.Type),
+		
+		    // Una fila por etapa: la parte pendiente (Factura) y la parte saldada (Pago)
+		    Pendiente = Table.AddColumn(Table.SelectRows(ConSOL, each [Valor pendiente] <> 0), "Etapa", each "FP", type text),
+		    Saldado = Table.AddColumn(Table.SelectRows(ConSOL, each [Valor pagado] <> 0), "Etapa", each "PE", type text),
+		    Unidas = Table.Combine({Pendiente, Saldado}),
+		
+		    ConTipo = Table.AddColumn(Unidas, "Tipo de documento",
+		        each if [Etapa] = "PE" then "Pago efectuado" else "Factura de proveedor", type text),
+		    ConEstado = Table.AddColumn(ConTipo, "Estado",
+		        each if [Etapa] = "FP" then "Pendiente por pagar"
+		             else if [#"Estado de pago"] = "Saldada sin pago" then "Saldada sin pago"
+		             else "Desembolsado", type text),
+		    ConOrden = Table.AddColumn(ConEstado, "Orden etapa", each if [Etapa] = "PE" then 6 else 5, Int64.Type),
+		    ConN = Table.AddColumn(ConOrden, "N° documento",
+		        each if [Etapa] = "PE" then ([#"No. último pago"] ?? [No. documento]) else [No. documento], Int64.Type),
+		    ConFecha = Table.AddColumn(ConN, "Fecha documento",
+		        each if [Etapa] = "PE" then ([#"Fecha último pago"] ?? [#"Fecha de contabilización"]) else [#"Fecha de creación"], type date),
+		    ConDias = Table.AddColumn(ConFecha, "Días en la etapa",
+		        each Duration.Days(Date.From(DateTime.LocalNow()) - [Fecha documento]), Int64.Type),
+		    ConValor = Table.AddColumn(ConDias, "Valor", each if [Etapa] = "PE" then [Valor pagado] else [Valor pendiente], type number),
+		
+		    Seleccion = Table.SelectColumns(ConValor, {
+		        "Tipo de documento", "Estado", "Orden etapa", "N° documento", "SOLPED origen", "OC asociada", "No. documento",
+		        "Fecha documento", "Días en la etapa", "Proveedor", "Código artículo", "Descripción", "Cantidad", "Unidad", "Valor",
+		        "Creado por", "Subceco final", "Proyecto final", "Condición de pago", "Nota de entrada", "Fecha de creación", "Fecha de vencimiento"}),
+		    Renombradas = Table.RenameColumns(Seleccion, {
+		        {"No. documento", "Factura asociada"}, {"Código artículo", "Artículo"}, {"Cantidad", "Cantidad pendiente"},
+		        {"Creado por", "Responsable"}, {"Subceco final", "Subseco"}, {"Proyecto final", "Proyecto"},
+		        {"Condición de pago", "Condiciones de pago"}, {"Fecha de creación", "Fecha factura"}}),
+		    Tipos = Table.TransformColumnTypes(Renombradas, {{"Subseco", Int64.Type}, {"Factura asociada", Int64.Type}})
+		in
+		    Tipos
+	lineageTag: 38724af1-7982-413a-8613-1f6cf191877a
+
+	annotation PBI_ResultType = Table
+
+/// Incluye (true) o excluye (false) las facturas de proveedor sin documento base (Vía = "Factura directa") en Fact_factura_proveedor y la bitácora. Excluidas temporalmente mientras se validan con el Controller.
+expression 'Incluir facturas directas' = false meta [IsParameterQuery=true, Type="Logical", IsParameterQueryRequired=true]
+	lineageTag: 560ce2a2-06a9-4aee-8c25-018c99918a1f
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Logical
